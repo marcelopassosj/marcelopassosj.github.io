@@ -201,6 +201,9 @@ noscript p { padding: 18px 20px; border: 1px dashed var(--linha); border-radius:
 .area ul { list-style: none; display: grid; gap: 6px; font-size: 15px; }
 .area li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--acento-tx); margin: 0 10px 2px 0; }
 @media (max-width: 900px) { .area { grid-template-columns: 1fr; } }
+.area .chamada-planos { grid-column: 2 / -1; margin-top: 10px; }
+@media (max-width: 900px) { .area .chamada-planos { grid-column: auto; } }
+.ofertas > p a { color: var(--tinta); font-weight: 600; text-underline-offset: 4px; }
 .fora { margin-top: 24px; color: var(--pedra); font-size: 15px; max-width: 52em; }
 .ofertas { margin-top: 84px; }
 .ofertas > h3 { font: 800 clamp(30px, 3.4vw, 46px)/1 var(--sans); letter-spacing: -.035em; }
@@ -471,7 +474,7 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
       <p class="intro">Escolha um serviço ou combine os que seu projeto precisa.</p>
     </div>
     <div class="areas" id="areas">
-      <div class="area revela"><h3>Social media</h3><p>Conteúdo planejado para manter sua comunicação consistente, com calendário, formatos e mensagens alinhados ao seu negócio.</p><ul><li>Linha editorial e calendário</li><li>Posts, carrosséis e legendas</li><li>Gestão mensal com aprovação <span class="situacao">· sob consulta</span></li></ul></div>
+      <div class="area revela"><h3>Social media</h3><p>Conteúdo planejado para manter sua comunicação consistente, com calendário, formatos e mensagens alinhados ao seu negócio.</p><ul><li>Linha editorial e calendário</li><li>Posts, carrosséis e legendas</li><li>Planos mensais com aprovação, a partir de R$&nbsp;990/mês</li></ul><p class="chamada-planos"><a class="btn linha" href="social-media/">Conheça os planos de conteúdo <span aria-hidden="true">→</span></a></p></div>
       <div class="area revela"><h3>Design e publicidade</h3><p>Peças e campanhas que organizam a informação, expressam a identidade da marca e dão clareza à sua mensagem.</p><ul><li>Criativos para anúncios</li><li>Materiais de campanha</li></ul></div>
       <div class="area revela"><h3>Branding</h3><p>Identidade pensada para o contexto de cada negócio. Projeto sob consulta, com escopo definido antes de começar.</p><ul><li>Diagnóstico e posicionamento</li><li>Naming com checagem de nome</li><li>Identidade verbal</li><li>Paleta, tipografia e grafismo</li><li>Branding para clientes e logotipos complexos <span class="situacao">· sob consulta</span></li></ul></div>
       <div class="area revela"><h3>Web design</h3><p>Experiências digitais pensadas para o contexto de cada negócio. Projeto sob consulta, com escopo definido antes de começar.</p><ul><li>Landing page de campanha</li><li>Site institucional e portfólio</li><li>Cardápio ou catálogo on-line</li></ul></div>
@@ -480,7 +483,7 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
     <p class="fora">Gestão diária de tráfego pago, loja virtual e sistemas com login ainda ficam fora. A lista completa vai na proposta e, se você precisar, indico um parceiro.</p>
     <div class="ofertas">
       <h3>Como a proposta é montada</h3>
-      <p>Sem pacote fechado. A proposta junta só as partes de que você precisa e diz, nesta ordem, o objetivo, o escopo, o critério de aceite e o limite.</p>
+      <p>Conheça os <a href="social-media/">planos mensais de conteúdo</a> ou solicite uma proposta para uma necessidade específica. A proposta sob medida junta só as partes de que você precisa e diz, nesta ordem, o objetivo, o escopo, o critério de aceite e o limite.</p>
       <div class="modulos" id="ofertas">
         <article class="oferta revela"><h4>Planejamento</h4><p>Briefing, objetivo, referências, canais e quem aprova cada etapa.</p></article>
         <article class="oferta revela"><h4>Produção</h4><p>Quantidade de peças, formatos, rodadas de ajuste e arquivos editáveis.</p></article>
@@ -704,6 +707,14 @@ const PROJETOS = [
         'Lista para salvar e conferir as cinco perguntas na visita técnica.',
         'Na Esquadro, as cinco respostas já vêm no contrato. Sobre a foto de uma sala reformada.',
         'Agende a visita técnica, com a assinatura da marca.'] } },
+  { id: 'assobio', nome: 'Assobio', segmento: 'Chás em folha inteira', cat: 'varejo', tipo: 'Marca fictícia', so34: true,
+    fundo: '#F6F0E4', txt: '#23201C', arroba: '@assobiochas',
+    desafio: "Lance uma linha de cinco chás e faça cada blend ser lembrado pelo momento do dia, numa prateleira em que todas as embalagens mostram a mesma folha verde.",
+    conceito: "\"Mesma xícara. Outro chá.\" A composição nunca muda: xícara, pires, vapor e a etiqueta laranja pendurada. Muda só o traço da ilustração, um por blend: aquarela, xilogravura, nanquim, linha contínua e guache. A etiqueta é desenhada no layout e segura a marca em qualquer estilo.",
+    entregas: '6 posts · 3:4 · 5 estilos de ilustração com IA · etiqueta em código · roteiro de Reels', fontes: [['Títulos', 'Inter Tight'], ['Logotipo', 'Instrument Serif itálico']],
+    cores: [['Apito', '#E8552B'], ['Fuligem', '#23201C'], ['Papel', '#F6F0E4'], ['Lavanda', '#8C7BB8'], ['Mate', '#5E7A2E'], ['Caramelo', '#D69A55']],
+    posts: [['post-01-manifesto', 'Mesma xícara. Outro chá.'], ['post-02-camomila', 'Depois do banho, antes do livro.'], ['post-03-mate', 'Faz de manhã, toma gelado à tarde.'],
+            ['post-04-verde', 'Três minutos. Nem um a mais.'], ['post-05-hortela', 'A pausa tem cheiro de hortelã.'], ['post-06-chai', 'Noite de chuva, vela acesa.']] },
   { id: 'veria', nome: 'Véria', segmento: 'Clínica odontológica', cat: 'saude', tipo: 'Marca fictícia', so45: true, pagina: 'projetos/veria-odontologia/',
     fundo: '#5B4CF0', txt: '#FFFFFF', arroba: '@veria.odonto',
     desafio: "Apresente uma clínica odontológica de Salvador a quem adia o dentista ou aceita tratamento sem entender, por receio de perguntar, sem prometer resultado nem mostrar antes e depois.",
@@ -737,6 +748,7 @@ const PROJETOS = [
 const EXTRA = {
   firmo: { decisoes: ['Provimento 205/2021 da OAB desde o briefing: informar e nunca convocar, sem preço, resultado ou convite ao processo.', 'A sobriedade obrigatória virou posicionamento: nada de balança, martelo ou dourado; monocromia e um único sinal gráfico, como nos escritórios mais curtidos do Behance.', 'Todo fato jurídico tem fonte (CLT e Constituição) e todo documento é marcado como modelo ilustrativo.', 'O advogado fictício foi gerado por IA com ficha de consistência, em preto e branco, com só o marca-texto em cor.', 'O editável foi feito no Adobe Express, a partir de um script que mede o render e reconstrói cada peça em camadas.'] },
   veria: { decisoes: ['Normas do CFO desde o briefing: sem preço, promessa, antes e depois, depoimento ou responsável técnico inventado.', 'A primeira direção, editorial e bege, foi descartada por não conversar com as referências; a segunda nasceu dos projetos de odontologia mais curtidos do Behance.', 'Toda afirmação de saúde tem fonte pública (Ministério da Saúde, INCA, BVS).', 'O Reels troca as fotos por elementos 3D da identidade, com trilha e efeitos licenciados sem Content ID.'] },
+  assobio: { decisoes: ['A linha se organiza pelo momento do dia (noite, tarde, depois do almoço), e não pela erva.', 'Uma única ilustração-base refeita em cinco estilos no Gemini, com o mesmo enquadramento, a mesma xícara e o mesmo vapor.', 'A etiqueta laranja e o cordão são desenhados no layout, sempre iguais: o detalhe fixo que faz cinco estilos parecerem uma marca só.', 'Só o título na arte, pequeno e centralizado no eixo da xícara; o resto vai para a legenda.', 'Nenhuma alegação de efeito (calmante, digestivo, energia): os textos falam de sabor, preparo e hora.'] },
   esquadro: { decisoes: ['Uma dor por peça, tirada de reclamações públicas e da norma de reformas em condomínio (NBR 16280), cada uma respondida com uma prova.', 'O esquadro vira sistema: cantoneira em L sobre as fotos, linhas de cota e régua.', 'No carrossel, a régua corre pelos dez slides e só imagem e linha cruzam a emenda.', 'Marcas reais que a IA colocou nas fotos foram desfocadas, ou a foto foi refeita.'] },
   folego: { resumo: 'Lançamento de uma marca de roupa de treino feminina: conceito, seis posts com a mesma modelo, teste cego de textos e Reels.',
     decisoes: ['Uma respiração dividida em seis comandos, um por pose, para dar ritmo ao grid.', 'Fundo na cor da própria roupa (tom sobre tom) em vez de cenário de academia.', 'Cada título prova um atributo da peça no movimento, sem falar de corpo como troféu.', 'A mesma modelo em todas as fotos, com ficha de consistência.'] },

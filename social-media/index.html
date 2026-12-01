@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos de social media | Passos Lab</title>
+<meta name="description" content="Conteúdo mensal para Instagram: posts, carrosséis e Reels em motion com pauta, legendas e calendário. Três planos a partir de R$ 990/mês, com atendimento remoto.">
+<link rel="canonical" href="https://marcelopassosj.github.io/social-media/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Passos Lab">
+<meta property="og:title" content="Planos de social media | Passos Lab">
+<meta property="og:description" content="Posts, carrosséis e Reels em motion com planejamento. Três planos mensais a partir de R$ 990/mês.">
+<meta property="og:url" content="https://marcelopassosj.github.io/social-media/">
+<meta property="og:image" content="https://marcelopassosj.github.io/social-media/og-social-media.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Passos Lab. Seu negócio tem o que dizer. Vamos dar forma. Planos a partir de R$ 990 por mês.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0F0E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../marca/passos-lab-icone-escuro-quadrado.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../marca/passos-lab-icone-escuro-quadrado-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+/* ===== Tokens: os mesmos da home (portfolio/index.html) ===== */
+:root {
+  --papel: #0F0F0E; --papel-2: #191917; --tinta: #F4F4F0; --pedra: #A8A8A0; --linha: rgba(244,244,240,.14);
+  --acento: #C8F54A; --acento-txt: #0F0F0E; --acento-tx: #C8F54A; --sombra: 0 30px 60px -30px rgba(0,0,0,.8);
+  --borda-ideal: #C8F54A; --sombra-leve: 0 18px 40px -24px rgba(0,0,0,.9);
+  --sans: 'Inter Tight', system-ui, sans-serif;
+  --m: clamp(16px, 4vw, 56px); --rapido: 180ms; --curva: cubic-bezier(.2,.8,.2,1); color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --papel: #F4F4F0; --papel-2: #E8E8E2; --tinta: #0F0F0E; --pedra: #5E5E57; --linha: rgba(15,15,14,.14);
+  --acento-tx: #4A7300; --sombra: 0 30px 60px -30px rgba(15,15,14,.35); --borda-ideal: #0F0F0E; --sombra-leve: 0 18px 40px -24px rgba(15,15,14,.4); color-scheme: light; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--papel); color: var(--tinta); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+img[height] { height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--acento-tx); outline-offset: 3px; border-radius: 4px; }
+.pular { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--acento); color: var(--acento-txt); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.pular:focus { top: 12px; }
+.titulo { font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+.rotulo { font: 600 13px/1.2 var(--sans); letter-spacing: .01em; color: var(--pedra); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--acento); flex: none; }
+
+/* ===== Links: sublinhado que cresce (mesma linguagem no topo e no texto) ===== */
+.lk { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size var(--rapido) ease-out, color var(--rapido); }
+nav.menu a { text-decoration: none; opacity: .75; padding: 6px 0; background: linear-gradient(var(--acento-tx), var(--acento-tx)) 0 100% / 0 1.5px no-repeat; transition: opacity var(--rapido), background-size 220ms ease-out; }
+nav.menu a:focus-visible { opacity: 1; background-size: 100% 1.5px; }
+
+/* ===== Botões ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; text-align: center;
+  border: 1px solid transparent; transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido), transform 120ms; }
+.btn .seta-b { display: inline-block; transition: transform 200ms var(--curva); }
+.btn.cheio { background: var(--acento); color: var(--acento-txt); }
+.btn.linha { border-color: var(--linha); }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible .seta-b { transform: translateX(4px); }
+
+/* ===== Topo (igual ao da home) ===== */
+header.topo { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--m);
+  background: color-mix(in srgb, var(--papel) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+header.topo.rolou { border-color: var(--linha); }
+.logo { display: block; padding: 8px 0; line-height: 0; text-decoration: none; }
+.logo img { height: 26px; width: auto; }
+.logo .lg-clara { display: none; }
+:root[data-theme="light"] .logo .lg-lima { display: none; }
+:root[data-theme="light"] .logo .lg-clara { display: block; }
+.logo .logo-anim { display: block; height: 26px; width: auto; }
+.logo-anim .la-letra { fill: #F4F4F0; }
+.logo-anim .la-cor { fill: #C8F54A; }
+:root[data-theme="light"] .logo-anim .la-letra, :root[data-theme="light"] .logo-anim .la-cor { fill: #0F0F0E; }
+nav.menu { display: flex; gap: 22px; align-items: center; font-weight: 500; font-size: 15px; }
+.tema, .abre-menu { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linha); display: grid; place-items: center; transition: border-color var(--rapido); }
+.abre-menu { display: none; }
+.abre-menu span { position: relative; width: 14px; height: 1.5px; background: currentColor; transition: background .2s; }
+.abre-menu span::before, .abre-menu span::after { content: ''; position: absolute; left: 0; width: 14px; height: 1.5px; background: currentColor; transition: transform .25s; }
+.abre-menu span::before { transform: translateY(-5px); } .abre-menu span::after { transform: translateY(5px); }
+header.aberto .abre-menu span { background: transparent; }
+header.aberto .abre-menu span::before { transform: rotate(45deg); } header.aberto .abre-menu span::after { transform: rotate(-45deg); }
+.menu-cel { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; padding: 8px var(--m) 28px;
+  background: var(--papel); border-bottom: 1px solid var(--linha); box-shadow: var(--sombra);
+  opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
+.menu-cel a { font: 800 30px/1 var(--sans); letter-spacing: -.03em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.menu-cel a:last-child { border-bottom: 0; }
+header.aberto { border-color: var(--linha); background: var(--papel); }
+header.aberto .menu-cel { opacity: 1; transform: none; visibility: visible; }
+@media (max-width: 860px) { nav.menu a { display: none; } .abre-menu { display: grid; } nav.menu { gap: 10px; } }
+@media (min-width: 861px) { .menu-cel { display: none; } }
+
+/* ===== Seções ===== */
+section { padding: 112px var(--m); }
+.cab-secao { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; flex-wrap: wrap; margin-bottom: 52px; }
+.cab-secao h2 { font-size: clamp(38px, 5.4vw, 78px); line-height: .96; max-width: 13em; }
+.cab-secao p.intro { max-width: 30em; color: var(--pedra); font-size: 17px; text-wrap: pretty; }
+.marca-secao { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+
+/* ===== Abertura ===== */
+.abertura { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px clamp(32px, 5vw, 88px); align-items: center; min-height: 100svh; padding: 120px var(--m) 88px; }
+.abertura .rotulo { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
+.abertura h1 { margin-top: 22px; font-size: clamp(44px, 5.9vw, 96px); line-height: .96; font-weight: 900; letter-spacing: -.05em; }
+.abertura h1 span { display: block; }
+.abertura h1 .enfase { color: var(--acento-tx); }
+.abertura p.sub { margin-top: 26px; max-width: 31em; font-size: 19px; color: var(--pedra); text-wrap: pretty; }
+.acoes { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.apoio { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; color: var(--pedra); }
+@media (max-width: 480px) { .apoio { flex-direction: column; } .apoio .sep { display: none; } }
+.apoio b { color: var(--tinta); font-weight: 700; }
+@media (max-width: 960px) {
+  .abertura { grid-template-columns: 1fr; min-height: 0; padding-top: 112px; padding-bottom: 72px; }
+  .abertura h1 { font-size: clamp(38px, 10.6vw, 72px); }
+  .abertura p.sub { font-size: 17.5px; }
+}
+
+/* ===== Demonstração de motion (a peça) =====
+   Estado final = estilo normal. A classe .tocando só acrescenta animações com fill "both";
+   sem JavaScript ou com movimento reduzido, fica a composição pronta. */
+.demo { width: 100%; max-width: 480px; justify-self: end; }
+@media (max-width: 960px) { .demo { justify-self: center; max-width: 400px; } }
+.demo-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.demo-cab .rotulo { display: inline-flex; align-items: center; gap: 8px; }
+.peca { container-type: inline-size; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: #0F0F0E; color: #F4F4F0;
+  border: 1px solid rgba(244,244,240,.12); box-shadow: var(--sombra); isolation: isolate; }
+.pc-grade i { position: absolute; background: rgba(244,244,240,.08); }
+.pc-grade i:nth-child(1) { left: 33.333%; top: 0; bottom: 0; width: 1px; transform-origin: top; }
+.pc-grade i:nth-child(2) { left: 66.666%; top: 0; bottom: 0; width: 1px; transform-origin: bottom; }
+.pc-grade i:nth-child(3) { top: 44%; left: 0; right: 0; height: 1px; transform-origin: left; }
+.pc-recorte { position: absolute; top: 7cqw; right: 7cqw; width: 40cqw; height: 40cqw; border-radius: 3cqw; background: #C8F54A; color: #0F0F0E; overflow: hidden; }
+.pc-anel { position: absolute; left: 50%; top: 54%; width: 24cqw; height: 24cqw; margin: -12cqw 0 0 -12cqw; border-radius: 50%; border: 1.1cqw solid #0F0F0E; }
+.pc-semente { position: absolute; left: 50%; top: 54%; width: 5cqw; height: 5cqw; margin: -2.5cqw 0 0 -2.5cqw; border-radius: 50%; background: #0F0F0E; }
+.pc-tag { position: absolute; left: 3.6cqw; top: 3.2cqw; font: 700 2.7cqw/1 var(--sans); letter-spacing: .02em; }
+.pc-txt { position: absolute; left: 7cqw; right: 7cqw; bottom: 6.5cqw; }
+.pc-tit { font: 900 13.4cqw/.9 var(--sans); letter-spacing: -.055em; }
+.pc-tit > span { display: block; overflow: hidden; padding: 0 .04em .07em 0; margin-bottom: -.07em; }
+.pc-tit > span > span { display: block; }
+.pc-tit > span:last-child { color: #C8F54A; }
+.pc-linha { position: relative; height: .55cqw; margin: 5cqw 0 4.2cqw; }
+.pc-linha i { display: block; height: 100%; background: #C8F54A; transform-origin: left; border-radius: 1cqw; }
+.pc-ponto { position: absolute; right: -1.2cqw; top: 50%; width: 3.6cqw; height: 3.6cqw; margin-top: -1.8cqw; border-radius: 50%; background: #C8F54A; }
+.pc-fecho { font: 600 4.7cqw/1.18 var(--sans); letter-spacing: -.02em; max-width: 64cqw; }
+.pc-rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 5.5cqw; font: 500 2.8cqw/1 var(--sans); color: #A8A8A0; }
+.pc-rodape img { height: 4cqw; width: auto; }
+
+.peca.tocando .pc-grade i:nth-child(1) { animation: pc-traco-v .9s var(--curva) .05s both; }
+.peca.tocando .pc-grade i:nth-child(2) { animation: pc-traco-v .9s var(--curva) .2s both; }
+.peca.tocando .pc-grade i:nth-child(3) { animation: pc-traco-h .9s var(--curva) .3s both; }
+.peca.tocando .pc-ponto { animation: pc-pop .5s cubic-bezier(.3,1.7,.5,1) .35s both, pc-anda 1s cubic-bezier(.7,0,.2,1) 2.35s both; }
+.peca.tocando .pc-tit > span:nth-child(1) > span { animation: pc-palavra .65s var(--curva) .65s both; }
+.peca.tocando .pc-recorte { animation: pc-mascara .85s cubic-bezier(.7,0,.2,1) 1.15s both; }
+.peca.tocando .pc-anel { animation: pc-anel .9s var(--curva) 1.6s both; }
+.peca.tocando .pc-semente { animation: pc-pop .45s cubic-bezier(.3,1.7,.5,1) 1.85s both; }
+.peca.tocando .pc-tag { animation: pc-sobe .45s ease-out 1.9s both; }
+.peca.tocando .pc-tit > span:nth-child(2) > span { animation: pc-palavra .65s var(--curva) 1.7s both; }
+.peca.tocando .pc-linha i { animation: pc-traco-h 1s cubic-bezier(.7,0,.2,1) 2.35s both; }
+.peca.tocando .pc-tit > span:nth-child(3) > span { animation: pc-palavra .7s var(--curva) 2.55s both; }
+.peca.tocando .pc-fecho { animation: pc-sobe .6s ease-out 3.55s both; }
+.peca.tocando .pc-rodape { animation: pc-sobe .6s ease-out 3.95s both; }
+.peca.pausado, .peca.pausado * { animation-play-state: paused !important; }
+@keyframes pc-traco-v { from { transform: scaleY(0); } }
+@keyframes pc-traco-h { from { transform: scaleX(0); } }
+@keyframes pc-pop { from { scale: 0; } }
+@keyframes pc-anda { from { transform: translateX(-86cqw); } }
+@keyframes pc-palavra { from { transform: translateY(108%); } }
+@keyframes pc-mascara { from { clip-path: inset(100% 0 0 0 round 3cqw); } to { clip-path: inset(0 0 0 0 round 3cqw); } }
+@keyframes pc-anel { from { transform: scale(.3) rotate(-40deg); opacity: 0; } }
+@keyframes pc-sobe { from { opacity: 0; transform: translateY(3cqw); } }
+
+.demo-ctrl { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.alterna { display: inline-flex; padding: 4px; border-radius: 99px; border: 1px solid var(--linha); }
+.alterna button { min-height: 40px; padding: 8px 14px; border-radius: 99px; font: 600 14px/1 var(--sans); color: var(--pedra); transition: background-color var(--rapido), color var(--rapido); }
+.alterna button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.repete { min-height: 44px; padding: 8px 14px 8px 12px; border-radius: 99px; border: 1px solid var(--linha); display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1 var(--sans); transition: border-color var(--rapido), background-color var(--rapido); }
+.repete svg { width: 16px; height: 16px; transition: transform 300ms var(--curva); }
+.repete:active { transform: scale(.97); }
+.demo-nota { margin-top: 10px; font-size: 13.5px; color: var(--pedra); }
+
+/* ===== Trabalhos ===== */
+.obras { display: grid; gap: clamp(72px, 9vw, 128px); }
+.obra { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); align-items: center; }
+.obra .texto { grid-column: span 4; }
+.obra .moldura-wrap { grid-column: span 8; }
+.obra.inverte .texto { order: 2; }
+.obra.larga .texto { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px clamp(24px, 3vw, 48px); align-items: end; }
+.obra.larga .texto > div:first-child { grid-column: span 5; } .obra.larga .texto > div:last-child { grid-column: 7 / -1; }
+.obra.larga .moldura-wrap { grid-column: 1 / -1; }
+.obra h3 { margin-top: 10px; font: 800 clamp(44px, 5vw, 72px)/.95 var(--sans); letter-spacing: -.045em; }
+.obra .seg { margin-top: 10px; color: var(--pedra); font-size: 16px; }
+.obra .conceito { margin-top: 18px; font-size: 17px; max-width: 30em; text-wrap: pretty; }
+.obra .ir { text-underline-offset: 5px; text-decoration-thickness: 1.5px; margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--acento-tx); }
+.obra .ir .seta-b { transition: transform 200ms var(--curva); }
+.obra .ir:focus-visible .seta-b { transform: translateX(4px); }
+.etq { display: inline-block; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--linha); font: 600 12.5px/1 var(--sans); color: var(--pedra); }
+.moldura { position: relative; display: block; border-radius: 20px; overflow: hidden; background: var(--cor); text-decoration: none; isolation: isolate; }
+.moldura .chamada { position: absolute; left: 16px; bottom: 16px; z-index: 3; padding: 10px 14px; border-radius: 99px; background: rgba(255,255,255,.95); color: #171614; font: 700 14px/1 var(--sans);
+  opacity: 0; transform: translateY(8px); transition: opacity 220ms, transform 220ms var(--curva); pointer-events: none; }
+.zoom { transition: transform 600ms var(--curva); }
+/* Fôlego: três posts em leque sobre a cor do estudo */
+.leque { aspect-ratio: 16 / 11; display: flex; justify-content: center; align-items: center; gap: 3%; padding: 0 6%; }
+.leque img { width: 31%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; box-shadow: 0 24px 40px -20px rgba(0,0,0,.6); }
+.leque img:nth-child(1) { transform: rotate(-5deg) translateY(14px); }
+.leque img:nth-child(2) { position: relative; z-index: 2; width: 34%; }
+.leque img:nth-child(3) { transform: rotate(5deg) translateY(14px); }
+.luz::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 300ms;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(200,245,74,.16), transparent 60%); }
+/* Esquadro: o carrossel contínuo, slides colados */
+.tira { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tira img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.tira img + img { margin-left: -1px; width: calc(100% + 1px); }
+@media (max-width: 700px) { .tira { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tira img:nth-child(n+3) { display: none; } }
+.nota-tira { margin-top: 12px; font-size: 14px; color: var(--pedra); }
+/* Firmo: Reel com controles + dois posts */
+.reel-par { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; padding: clamp(16px, 3vw, 36px); background: var(--cor); border-radius: 20px; }
+.reel-par video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: #111; object-fit: cover; }
+.reel-par img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
+.reel-par .post-b { transform: translateY(18px); }
+.reel-legenda { margin-top: 12px; font-size: 14px; color: var(--pedra); }
+@media (max-width: 860px) {
+  .obra .texto, .obra .moldura-wrap, .obra.larga .texto > div { grid-column: 1 / -1 !important; }
+  .obra.inverte .texto { order: 0; }
+  .obra.larga .texto { gap: 0; }
+  .leque { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 560px) { .reel-par { grid-template-columns: 1.1fr 1fr; } .reel-par .post-b { display: none; } .reel-par .post-a { transform: none; } }
+/* revelação por máscara, uma vez, quando cada estudo entra na tela */
+.anima .obra .mascara { clip-path: inset(0 0 100% 0 round 20px); transition: clip-path 900ms cubic-bezier(.7,0,.2,1); }
+.anima .obra.visivel .mascara { clip-path: inset(0 0 0 0 round 20px); }
+
+/* ===== Planos ===== */
+.planos-sec { border-top: 1px solid var(--linha); }
+.planos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 20px; align-items: stretch; }
+.plano { grid-row: span 6; display: grid; grid-template-rows: subgrid; row-gap: 0; position: relative; padding: 0 28px 28px; border: 1px solid var(--linha); border-radius: 18px; background: var(--papel);
+  transition: opacity .45s ease-out, transform .45s var(--curva), translate 220ms var(--curva), border-color 220ms, box-shadow 220ms, background-color 220ms;
+  transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms, 0ms, 0ms; }
+.pl-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding-top: 22px; }
+.pl-cab h3 { font: 800 28px/1 var(--sans); letter-spacing: -.035em; }
+.pl-desc { margin-top: 10px; color: var(--pedra); font-size: 15.5px; text-wrap: pretty; }
+.pl-preco { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--linha); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.pl-preco .rs { font: 700 20px/1 var(--sans); }
+.pl-preco .valor { font: 900 clamp(48px, 4.8vw, 64px)/.9 var(--sans); letter-spacing: -.055em; }
+.pl-preco .mes { font: 600 17px/1 var(--sans); color: var(--pedra); }
+.pl-itens { list-style: none; margin-top: 22px; display: grid; gap: 0; align-content: start; }
+.pl-itens li { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--linha); font-size: 16px; }
+.pl-itens li:first-child { border-top: 1px solid var(--linha); }
+.pl-itens b { font: 800 26px/1 var(--sans); letter-spacing: -.03em; }
+.pl-itens small { display: block; color: var(--pedra); font-size: 14.5px; }
+.pl-total { margin-top: 16px; font-size: 15.5px; color: var(--pedra); }
+.pl-total b { color: var(--tinta); font-weight: 800; }
+.plano .btn { margin-top: 24px; width: 100%; align-self: end; }
+.plano.ideal { border: 2px solid var(--borda-ideal); background: var(--papel-2); padding: 0 27px 27px; }
+.plano.ideal .pl-cab { margin: 0 -27px; padding: 22px 27px 0; }
+.selo { padding: 7px 12px; border-radius: 99px; background: var(--acento); color: var(--acento-txt); font: 700 12.5px/1 var(--sans); letter-spacing: .01em; white-space: nowrap; }
+.inclui { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 14px 40px; align-items: baseline; padding: 26px 28px; border-radius: 18px; background: var(--papel-2); }
+.inclui h3 { font: 800 19px/1.2 var(--sans); letter-spacing: -.02em; }
+.inclui ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 16px; }
+.inclui li { display: inline-flex; align-items: center; gap: 9px; }
+.inclui li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acento-tx); flex: none; }
+.sob-medida { margin-top: 18px; color: var(--pedra); font-size: 16px; }
+.sob-medida a { color: var(--tinta); font-weight: 600; }
+@media (max-width: 960px) {
+  .planos { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 20px; }
+  .plano { grid-row: auto; grid-template-rows: none; }
+  .plano.ideal { order: -1; }
+  .inclui { grid-template-columns: 1fr; padding: 22px; }
+  .plano, .plano.ideal { padding-left: 20px; padding-right: 20px; } .plano.ideal .pl-cab { margin: 0 -20px; padding: 22px 20px 0; }
+  .plano .btn { padding: 14px 14px; font-size: 15px; }
+}
+
+/* ===== O que cada entrega significa ===== */
+.regras { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); margin-top: 72px; }
+.regras h3 { font: 800 clamp(26px, 2.6vw, 34px)/1.05 var(--sans); letter-spacing: -.035em; margin-bottom: 20px; }
+.regras dl { display: grid; grid-template-columns: minmax(150px, .5fr) 1fr; border-top: 1px solid var(--linha); }
+.regras dt, .regras dd { padding: 15px 0; border-bottom: 1px solid var(--linha); }
+.regras dt { font-weight: 700; padding-right: 20px; }
+.regras dd { color: var(--pedra); }
+.aparte { padding: 28px; border: 1px dashed var(--linha); border-radius: 18px; align-self: start; }
+.aparte p { color: var(--pedra); font-size: 15.5px; }
+.aparte ul { margin-top: 16px; list-style: none; display: grid; gap: 0; }
+.aparte li { padding: 10px 0; border-bottom: 1px solid var(--linha); font-size: 15.5px; }
+.aparte li:last-child { border-bottom: 0; }
+@media (max-width: 860px) { .regras { grid-template-columns: 1fr; } .regras dl { grid-template-columns: 1fr; } .regras dt { border-bottom: 0; padding-bottom: 2px; } .regras dd { padding-top: 0; } }
+
+/* ===== Como funciona: a linha se desenha ===== */
+.processo { background: var(--papel-2); }
+.fluxo { position: relative; }
+.fluxo ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.fluxo .trilho, .fluxo .traco { position: absolute; left: 0; right: 0; top: 7px; height: 2px; }
+.fluxo .trilho { background: var(--linha); }
+.fluxo .traco { background: var(--acento-tx); transform-origin: left; }
+.passo { position: relative; padding-top: 40px; }
+.passo::before { content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 5px var(--papel-2); }
+.passo .num { font: 800 15px/1 var(--sans); color: var(--acento-tx); }
+.passo h3 { margin-top: 12px; font: 800 24px/1.1 var(--sans); letter-spacing: -.03em; }
+.passo p { margin-top: 10px; color: var(--pedra); font-size: 16px; max-width: 22em; }
+.anima .fluxo .traco { transform: scaleX(0); transition: transform 1.4s cubic-bezier(.6,0,.2,1); }
+.anima .fluxo.desenha .traco { transform: none; }
+.anima .fluxo .passo::before { background: var(--papel-2); border: 2px solid var(--linha); transition: background-color .3s, border-color .3s; transition-delay: calc(var(--i) * 380ms + 80ms); }
+.anima .fluxo.desenha .passo::before { background: var(--acento); border-color: var(--acento); animation: acende .5s var(--curva) both; animation-delay: calc(var(--i) * 380ms + 80ms); }
+@keyframes acende { 40% { scale: 1.45; } }
+@media (max-width: 860px) {
+  .fluxo ol { grid-template-columns: 1fr; gap: 36px; padding-left: 36px; }
+  .fluxo .trilho, .fluxo .traco { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+  .fluxo .traco { transform-origin: top; }
+  .anima .fluxo .traco { transform: scaleY(0); }
+  .passo { padding-top: 0; }
+  .passo::before { left: -36px; top: 0; }
+}
+
+/* ===== Pagamento, prazos e renovação ===== */
+.condicoes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.cond { padding: 30px; border-radius: 18px; border: 1px solid var(--linha); }
+.cond h3 { font: 800 26px/1.05 var(--sans); letter-spacing: -.035em; }
+.cond > p { margin-top: 12px; color: var(--pedra); font-size: 16px; text-wrap: pretty; }
+.c-pag { grid-column: span 5; } .c-prazo { grid-column: span 7; grid-row: span 2; } .c-renov { grid-column: span 5; }
+.metades { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.metades div { padding: 18px 16px 16px; border-radius: 12px; background: var(--papel-2); }
+.metades div:first-child { background: var(--acento); color: var(--acento-txt); }
+.metades b { display: block; font: 900 40px/1 var(--sans); letter-spacing: -.05em; }
+.metades span { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.4; }
+.prazos { margin-top: 20px; list-style: none; border-top: 1px solid var(--linha); }
+.prazos li { display: grid; grid-template-columns: 150px 1fr; gap: 6px 22px; padding: 18px 0; border-bottom: 1px solid var(--linha); align-items: baseline; }
+.prazos .qt { font: 900 34px/1 var(--sans); letter-spacing: -.045em; }
+.prazos .qt small { display: block; margin-top: 6px; font: 600 14px/1.2 var(--sans); letter-spacing: 0; color: var(--pedra); }
+.prazos h4 { font: 700 18px/1.2 var(--sans); }
+.prazos p { margin-top: 4px; color: var(--pedra); font-size: 15.5px; }
+.aviso { margin-top: 20px; padding: 16px 18px; border-left: 3px solid var(--acento-tx); background: var(--papel-2); border-radius: 0 10px 10px 0; font-size: 16px; }
+@media (max-width: 960px) { .c-pag, .c-prazo, .c-renov { grid-column: 1 / -1; grid-row: auto; } }
+@media (max-width: 520px) { .cond { padding: 22px; } .prazos li { grid-template-columns: 1fr; } }
+
+/* ===== Sobre ===== */
+.sobre { border-top: 1px solid var(--linha); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+.sobre .cab { display: flex; align-items: center; gap: 20px; }
+.sobre .cab img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--linha); flex: none; }
+.sobre h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1; }
+.sobre .dir p { font-size: 18px; max-width: 34em; text-wrap: pretty; }
+.sobre .dir p + p { margin-top: 14px; color: var(--pedra); font-size: 17px; }
+.sobre .dir .lk { color: var(--tinta); font-weight: 600; }
+@media (max-width: 860px) { .sobre { grid-template-columns: 1fr; } .sobre .cab img { width: 72px; height: 72px; } }
+
+/* ===== Dúvidas ===== */
+.faq { max-width: 920px; border-top: 1px solid var(--linha); }
+.faq details { border-bottom: 1px solid var(--linha); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font: 700 clamp(18px, 2vw, 22px)/1.25 var(--sans); letter-spacing: -.015em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary i { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px solid var(--linha); position: relative; transition: border-color var(--rapido), background-color var(--rapido); }
+.faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: currentColor; translate: -50% -50%; transition: rotate .25s; }
+.faq summary i::after { rotate: 90deg; }
+.faq details[open] summary i::after { rotate: 0deg; }
+.faq details p { padding: 0 56px 24px 0; color: var(--pedra); font-size: 17px; max-width: 46em; text-wrap: pretty; }
+.faq details[open] p { animation: abre-faq .3s ease-out; }
+@keyframes abre-faq { from { opacity: 0; translate: 0 -6px; } }
+
+/* ===== Contato final ===== */
+.contato { position: relative; overflow: hidden; background: var(--papel-2); padding-top: 128px; padding-bottom: 128px; }
+.contato .grade-ct { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); align-items: end; }
+.contato h2 { font-size: clamp(46px, 7.4vw, 120px); line-height: .9; font-weight: 900; letter-spacing: -.055em; }
+.contato h2 .enfase { color: var(--acento-tx); display: block; }
+.contato p.txt { font-size: 18px; color: var(--pedra); max-width: 26em; text-wrap: pretty; }
+.contato .acoes { margin-top: 26px; }
+.contato .outros { margin-top: 20px; font-size: 15px; color: var(--pedra); }
+.contato .outros a { color: var(--tinta); font-weight: 600; }
+.contato .orbita { position: absolute; right: -6vw; top: -10vw; width: 34vw; max-width: 520px; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--linha); pointer-events: none; }
+.contato .orbita::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--acento); }
+@media (max-width: 860px) { .contato .grade-ct { grid-template-columns: 1fr; } .contato .orbita { width: 60vw; right: -24vw; top: -20vw; } }
+footer { padding: 26px var(--m) 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--pedra); font-size: 13.5px; border-top: 1px solid var(--linha); }
+footer a { color: inherit; }
+footer button { text-decoration: underline; font-size: inherit; color: inherit; }
+
+/* ===== Entradas: só se o script rodou (.anima); sem JS, tudo aparece ===== */
+.anima .revela { opacity: 0; transform: translateY(16px); transition: opacity .45s ease-out, transform .45s var(--curva); transition-delay: var(--d, 0ms); }
+.anima .revela.visivel { opacity: 1; transform: none; }
+
+/* ===== Hover: só com mouse de verdade ===== */
+@media (hover: hover) and (pointer: fine) {
+  nav.menu a:hover { opacity: 1; background-size: 100% 1.5px; }
+  .lk:hover { background-size: 0 1px; background-position: 100% 100%; }
+  .tema:hover, .abre-menu:hover { border-color: var(--tinta); }
+  .btn.cheio:hover { background: color-mix(in srgb, var(--acento) 86%, #ffffff); }
+  :root[data-theme="light"] .btn.cheio:hover { background: color-mix(in srgb, var(--acento) 88%, #0F0F0E); }
+  .btn.linha:hover { border-color: var(--tinta); background: color-mix(in srgb, var(--tinta) 6%, transparent); }
+  .btn:hover .seta-b { transform: translateX(4px); }
+  .alterna button[aria-pressed="false"]:hover { color: var(--tinta); }
+  .repete:hover { border-color: var(--tinta); }
+  .repete:hover svg { transform: rotate(-60deg); }
+  .plano:hover { translate: 0 -4px; border-color: color-mix(in srgb, var(--tinta) 45%, transparent); box-shadow: var(--sombra-leve); background: var(--papel-2); }
+  .plano.ideal:hover { border-color: var(--borda-ideal); background: color-mix(in srgb, var(--papel-2) 70%, var(--papel)); }
+  .moldura:hover .zoom { transform: scale(1.03); }
+  .moldura:hover .chamada { opacity: 1; transform: none; }
+  .luz:hover::after { opacity: 1; }
+  .obra .ir:hover .seta-b { transform: translateX(4px); }
+  .faq summary:hover i { border-color: var(--tinta); }
+  .contato .outros a:hover, .sobre-sm a:hover { color: var(--acento-tx); }
+}
+.moldura:focus-visible .chamada { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anima .revela { opacity: 1; transform: none; transition: none; }
+  .anima .obra .mascara { clip-path: none; transition: none; }
+  .anima .fluxo .traco { transform: none; transition: none; }
+  .anima .fluxo .passo::before, .anima .fluxo.desenha .passo::before { background: var(--acento); border-color: var(--acento); animation: none; transition: none; }
+  .zoom, .chamada, .plano, .btn .seta-b, .repete svg { transition-duration: .01s !important; }
+  .faq details[open] p { animation: none; }
+}
+.escopo-nota { display: flex; align-items: center; gap: 10px; margin: -24px 0 24px; font-weight: 600; font-size: 16px; }
+@media (max-width: 560px) {
+  .titulo { letter-spacing: -.028em; }
+  .abertura h1 { letter-spacing: -.035em; line-height: 1.02; }
+  .cab-secao h2 { line-height: 1.04; }
+  .obra h3 { letter-spacing: -.03em; }
+  .contato h2 { font-size: clamp(38px, 11vw, 46px); letter-spacing: -.035em; line-height: .98; }
+  .pl-preco .valor { letter-spacing: -.04em; }
+  .escopo-nota { margin-top: -28px; align-items: baseline; }
+  .contato .orbita { top: -42vw; right: -30vw; }
+}
+[hidden] { display: none !important; }
+</style>
+<noscript><style>.tema, .abre-menu, .demo-ctrl { display: none; }</style></noscript>
+<script src="../consentimento.js" defer></script>
+<script src="../marca/logo-animada.js" defer></script>
+</head>
+<body id="inicio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo" id="topo">
+  <a class="logo" href="../" aria-label="Passos Lab, página inicial"><img class="lg-lima" src="../marca/passos-lab-horizontal-lima.svg" alt="Passos Lab" width="157" height="26"><img class="lg-clara" src="../marca/passos-lab-horizontal-clara.svg" alt="Passos Lab" width="157" height="26"></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="../#trabalhos">Portfólio</a><a href="#planos">Planos</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    <button class="tema" id="tema" aria-label="Alternar tema claro e escuro"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+    <button class="abre-menu" id="abre-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-cel"><span></span></button>
+  </nav>
+  <nav class="menu-cel" id="menu-cel" aria-label="Menu do celular">
+    <a href="#planos">Planos</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a href="../#trabalhos">Portfólio</a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <!-- ===== Abertura ===== -->
+  <section class="abertura" aria-labelledby="titulo-abertura">
+    <div class="txt">
+      <span class="rotulo"><span class="ponto" aria-hidden="true"></span>Conteúdo mensal para Instagram</span>
+      <h1 class="titulo" id="titulo-abertura"><span>Seu negócio tem</span> <span>o que dizer.</span> <span class="enfase">Vamos dar forma.</span></h1>
+      <p class="sub">Posts, carrosséis e vídeos animados com planejamento e uma linguagem visual consistente. Você participa das aprovações e recebe o conteúdo pronto para publicar.</p>
+      <div class="acoes">
+        <a class="btn cheio" href="#planos">Conhecer os planos <span class="seta-b" aria-hidden="true">↓</span></a>
+        <a class="btn linha" href="https://wa.me/5571983086896?text=Ol%C3%A1%2C%20Marcelo!%20Vi%20os%20planos%20de%20conte%C3%BAdo%20no%20site%20da%20Passos%20Lab%20e%20gostaria%20de%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar sobre meu negócio <span class="seta-b" aria-hidden="true">→</span><span class="sr"> (abre o WhatsApp)</span></a>
+      </div>
+      <p class="apoio"><span>Planos a partir de <b>R$&nbsp;990/mês</b></span><span class="sep" aria-hidden="true">·</span><span>Atendimento remoto</span></p>
+    </div>
+
+    <figure class="demo" aria-labelledby="demo-legenda">
+      <div class="demo-cab">
+        <span class="rotulo" id="demo-legenda"><span class="ponto" aria-hidden="true"></span>Demonstração de motion</span>
+        <span class="rotulo">Post 4:5</span>
+      </div>
+      <div class="peca" id="peca" role="img" aria-label="Post animado da Passos Lab. Entram as palavras Ideia, Forma e Movimento, um bloco verde-limão com um círculo e uma linha que cruza a peça. Termina com a frase: Conteúdo pensado para o seu negócio.">
+        <div class="pc-grade" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="pc-recorte" aria-hidden="true"><span class="pc-tag">Nº 01</span><span class="pc-anel"></span><span class="pc-semente"></span></div>
+        <div class="pc-txt" aria-hidden="true">
+          <p class="pc-tit"><span><span>Ideia.</span></span><span><span>Forma.</span></span><span><span>Movimento.</span></span></p>
+          <div class="pc-linha"><i></i><span class="pc-ponto"></span></div>
+          <p class="pc-fecho">Conteúdo pensado<br>para o seu negócio.</p>
+          <div class="pc-rodape"><img src="../marca/passos-lab-horizontal-lima.svg" alt="" width="157" height="26"><span>@passos.lab</span></div>
+        </div>
+      </div>
+      <div class="demo-ctrl">
+        <div class="alterna" role="group" aria-label="Como ver a peça">
+          <button type="button" id="ver-comp" aria-pressed="false">Ver composição</button>
+          <button type="button" id="ver-mov" aria-pressed="true">Ver em movimento</button>
+        </div>
+        <button type="button" class="repete" id="repete"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.5 2.5v3h3"/></svg>Reproduzir novamente</button>
+      </div>
+      <p class="demo-nota" id="demo-estado" aria-live="polite">Uma peça estática que ganha movimento, feita para esta página.</p>
+    </figure>
+  </section>
+
+  <!-- ===== Trabalhos ===== -->
+  <section id="trabalhos" aria-labelledby="titulo-trabalhos">
+    <div class="cab-secao">
+      <h2 class="titulo" id="titulo-trabalhos">Veja como uma ideia vira conteúdo.</h2>
+      <p class="intro">Três estudos de portfólio, cada um com um formato: série de posts, carrossel contínuo e Reel em motion. As marcas são fictícias; o processo de criação é o mesmo dos planos.</p>
+    </div>
+
+    <div class="obras">
+      <article class="obra revela" aria-labelledby="t-folego">
+        <div class="moldura-wrap">
+          <a class="moldura luz mascara" href="../#estudo-folego" tabindex="-1" aria-hidden="true" style="--cor:#45251A">
+            <div class="leque zoom">
+              <img src="../img/folego/34/post-01-inspira.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+              <img src="../img/folego/34/post-03-pausa.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+              <img src="../img/folego/34/post-06-tome-folego.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+            </div>
+            <span class="chamada">Explorar estudo →</span>
+          </a>
+        </div>
+        <div class="texto">
+          <span class="etq">Estudo de portfólio · Marca fictícia</span>
+          <h3 id="t-folego">Fôlego</h3>
+          <p class="seg">Roupa de treino feminina · série de 6 posts</p>
+          <p class="conceito">“Tome fôlego.” Seis poses guiadas por verbos de respiração e movimento, com a mesma modelo e fundos que retomam as cores das peças.</p>
+          <a class="ir" href="../#estudo-folego">Explorar estudo<span class="sr"> da Fôlego</span> <span class="seta-b" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="obra larga revela" aria-labelledby="t-esquadro">
+        <div class="texto">
+          <div>
+            <span class="etq">Estudo de portfólio · Marca fictícia</span>
+            <h3 id="t-esquadro">Esquadro</h3>
+            <p class="seg">Reforma de apartamentos · carrossel contínuo de 10 telas</p>
+          </div>
+          <div>
+            <p class="conceito">“Reforma no esquadro.” Cada tela responde a um medo de quem vai reformar. A régua corre pela base de todas e a imagem passa de uma tela para a outra, sem cortar o texto.</p>
+            <a class="ir" href="../#estudo-esquadro">Explorar estudo<span class="sr"> da Esquadro</span> <span class="seta-b" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="moldura-wrap">
+          <a class="moldura mascara" href="../#estudo-esquadro" tabindex="-1" aria-hidden="true" style="--cor:#17191C">
+            <div class="tira zoom">
+              <img src="../img/esquadro/carrossel/slide-01.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+              <img src="../img/esquadro/carrossel/slide-02.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+              <img src="../img/esquadro/carrossel/slide-03.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+              <img src="../img/esquadro/carrossel/slide-04.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+            </div>
+            <span class="chamada">Explorar estudo →</span>
+          </a>
+          <p class="nota-tira">Estudo com escopo ampliado: este carrossel tem dez telas. Nos planos, cada carrossel tem até cinco. Aqui, as primeiras telas, lado a lado.</p>
+        </div>
+      </article>
+
+      <article class="obra inverte revela" aria-labelledby="t-firmo">
+        <div class="texto">
+          <span class="etq">Estudo de portfólio · Marca fictícia</span>
+          <h3 id="t-firmo">Firmo</h3>
+          <p class="seg">Advocacia trabalhista · posts e Reel em motion</p>
+          <p class="conceito">“Leia o que é seu.” O holerite e o termo de rescisão viram a cena, e um marca-texto amarelo destaca só a linha que importa. No Reel, o mesmo traço guia o olhar até a assinatura.</p>
+          <a class="ir" href="../#estudo-firmo">Explorar estudo<span class="sr"> da Firmo</span> <span class="seta-b" aria-hidden="true">→</span></a>
+        </div>
+        <div class="moldura-wrap">
+          <div class="reel-par mascara" style="--cor:#1B1C1E">
+            <video controls preload="none" playsinline poster="../video/firmo-reel-capa.webp" width="540" height="960" aria-label="Reel da Firmo, motion com trilha sonora">
+              <source src="../video/firmo-reel.mp4" type="video/mp4">
+            </video>
+            <img class="post-a" src="../img/firmo/34/post-01.webp" alt="Post da Firmo: Leia o que é seu." width="720" height="960" loading="lazy" decoding="async">
+            <img class="post-b" src="../img/firmo/34/post-02.webp" alt="Post da Firmo: Hora extra tem linha própria." width="720" height="960" loading="lazy" decoding="async">
+          </div>
+          <p class="reel-legenda">Reel com trilha. O vídeo só toca, com som, quando você aperta play.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Planos ===== -->
+  <section class="planos-sec" id="planos" aria-labelledby="titulo-planos">
+    <div class="cab-secao">
+      <h2 class="titulo" id="titulo-planos">Escolha o ritmo de conteúdo do seu negócio.</h2>
+      <p class="intro">Três opções com entregas definidas. Se a sua necessidade for diferente, conversamos sobre uma proposta específica.</p>
+    </div>
+
+    <p class="escopo-nota"><span class="ponto" aria-hidden="true"></span>Produção e entrega dos arquivos. Publicação e acompanhamento à parte.</p>
+    <div class="planos">
+      <article class="plano revela" aria-labelledby="pl-essencial" style="--d:0ms">
+        <header class="pl-cab"><h3 id="pl-essencial">Essencial</h3></header>
+        <p class="pl-desc">Para manter uma presença organizada, com uma produção mais enxuta.</p>
+        <p class="pl-preco"><span class="rs">R$</span><span class="valor">990</span><span class="mes">/mês</span></p>
+        <ul class="pl-itens">
+          <li><b>6</b><span>posts estáticos</span></li>
+          <li><b>1</b><span>carrossel<small>de até 5 telas</small></span></li>
+          <li><b>1</b><span>Reel em motion simples<small>de até 30 segundos</small></span></li>
+        </ul>
+        <p class="pl-total"><b>8 conteúdos únicos</b> por mês</p>
+        <a class="btn linha" href="https://wa.me/5571983086896?text=Ol%C3%A1%2C%20Marcelo!%20Vi%20o%20plano%20Essencial%20no%20site%20da%20Passos%20Lab%20e%20gostaria%20de%20conversar%20sobre%20o%20conte%C3%BAdo%20da%20minha%20empresa." target="_blank" rel="noopener">Conversar sobre o Essencial <span class="seta-b" aria-hidden="true">→</span><span class="sr"> (abre o WhatsApp)</span></a>
+      </article>
+
+      <article class="plano ideal revela" aria-labelledby="pl-ideal" style="--d:80ms">
+        <header class="pl-cab"><h3 id="pl-ideal">Ideal</h3><span class="selo">Recomendado</span></header>
+        <p class="pl-desc">Para combinar frequência, variedade de formatos e espaço para apresentar melhor seus serviços.</p>
+        <p class="pl-preco"><span class="rs">R$</span><span class="valor">1.500</span><span class="mes">/mês</span></p>
+        <ul class="pl-itens">
+          <li><b>10</b><span>posts estáticos</span></li>
+          <li><b>2</b><span>carrosséis<small>de até 5 telas cada</small></span></li>
+          <li><b>2</b><span>Reels em motion simples<small>de até 30 segundos cada</small></span></li>
+        </ul>
+        <p class="pl-total"><b>14 conteúdos únicos</b> por mês</p>
+        <a class="btn cheio" href="https://wa.me/5571983086896?text=Ol%C3%A1%2C%20Marcelo!%20Vi%20o%20plano%20Ideal%20no%20site%20da%20Passos%20Lab%20e%20gostaria%20de%20conversar%20sobre%20o%20conte%C3%BAdo%20da%20minha%20empresa." target="_blank" rel="noopener">Conversar sobre o Ideal <span class="seta-b" aria-hidden="true">→</span><span class="sr"> (abre o WhatsApp)</span></a>
+      </article>
+
+      <article class="plano revela" aria-labelledby="pl-completo" style="--d:160ms">
+        <header class="pl-cab"><h3 id="pl-completo">Completo</h3></header>
+        <p class="pl-desc">Para negócios que precisam de mais conteúdo e mais espaço para campanhas e vídeos.</p>
+        <p class="pl-preco"><span class="rs">R$</span><span class="valor">2.300</span><span class="mes">/mês</span></p>
+        <ul class="pl-itens">
+          <li><b>14</b><span>posts estáticos</span></li>
+          <li><b>3</b><span>carrosséis<small>de até 5 telas cada</small></span></li>
+          <li><b>4</b><span>Reels em motion simples<small>de até 30 segundos cada</small></span></li>
+        </ul>
+        <p class="pl-total"><b>21 conteúdos únicos</b> por mês</p>
+        <a class="btn linha" href="https://wa.me/5571983086896?text=Ol%C3%A1%2C%20Marcelo!%20Vi%20o%20plano%20Completo%20no%20site%20da%20Passos%20Lab%20e%20gostaria%20de%20conversar%20sobre%20o%20conte%C3%BAdo%20da%20minha%20empresa." target="_blank" rel="noopener">Conversar sobre o Completo <span class="seta-b" aria-hidden="true">→</span><span class="sr"> (abre o WhatsApp)</span></a>
+      </article>
+    </div>
+
+    <div class="inclui revela">
+      <h3>Os três planos incluem</h3>
+      <ul>
+        <li>Pauta mensal</li><li>Legendas</li><li>Calendário de publicação</li><li>2 rodadas de ajustes por lote</li><li>Arquivos finais prontos para publicar</li>
+      </ul>
+    </div>
+    <p class="sob-medida">Precisa de outro volume ou de um projeto pontual? <a class="lk" href="https://wa.me/5571983086896?text=Ol%C3%A1%2C%20Marcelo!%20Vi%20os%20planos%20de%20conte%C3%BAdo%20no%20site%20da%20Passos%20Lab%20e%20gostaria%20de%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Peça uma proposta específica<span class="sr"> (abre o WhatsApp)</span></a>.</p>
+
+    <!-- ===== O que cada entrega significa ===== -->
+    <div class="regras" id="entregas">
+      <div class="revela">
+        <h3>O que cada entrega significa</h3>
+        <dl>
+          <dt>Post estático</dt><dd>Cada post conta como um conteúdo.</dd>
+          <dt>Carrossel</dt><dd>Conta como um conteúdo e pode ter até 5 telas.</dd>
+          <dt>Reel em motion simples</dt><dd>Conta como um conteúdo. É um vídeo de até 30 segundos com textos, fotos e elementos gráficos animados.</dd>
+          <dt>Conteúdos únicos</dt><dd>As quantidades contam conteúdos diferentes, não telas nem republicações.</dd>
+          <dt>Materiais</dt><dd>Você fornece as informações, a identidade visual e os materiais combinados no briefing.</dd>
+          <dt>Ajustes</dt><dd>Duas rodadas por lote, com o feedback reunido em cada rodada.</dd>
+        </dl>
+      </div>
+      <aside class="aparte revela" aria-labelledby="t-aparte" style="--d:80ms">
+        <h3 id="t-aparte">Orçados à parte</h3>
+        <p>Não estão nos planos. Se precisar, entram em uma proposta separada.</p>
+        <ul>
+          <li>Agendamento e publicação</li><li>Acompanhamento do perfil</li><li>Adaptações para Stories e outros formatos</li><li>Captação presencial e fotografia</li>
+          <li>Animação complexa</li><li>Identidade visual completa</li><li>Gestão de anúncios</li><li>Atendimento de mensagens e comentários</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Como funciona ===== -->
+  <section class="processo" id="como-funciona" aria-labelledby="titulo-processo">
+    <div class="cab-secao">
+      <h2 class="titulo" id="titulo-processo">Um processo claro, da pauta à entrega.</h2>
+      <p class="intro">Quatro etapas por ciclo. Você aprova a pauta antes da produção e as peças antes da entrega.</p>
+    </div>
+    <div class="fluxo" id="fluxo">
+      <span class="trilho" aria-hidden="true"></span><span class="traco" aria-hidden="true"></span>
+      <ol>
+      <li class="passo" style="--i:0"><span class="num">01</span><h3>Conversa e briefing</h3><p>Entendemos o negócio, o objetivo do mês e os materiais disponíveis.</p></li>
+      <li class="passo" style="--i:1"><span class="num">02</span><h3>Pauta e calendário</h3><p>Você recebe os temas e a organização dos conteúdos para aprovar.</p></li>
+      <li class="passo" style="--i:2"><span class="num">03</span><h3>Produção e ajustes</h3><p>Criamos as peças e enviamos as prévias. Seu retorno é reunido em até duas rodadas de ajustes por lote.</p></li>
+      <li class="passo" style="--i:3"><span class="num">04</span><h3>Aprovação e entrega</h3><p>Depois da aprovação e da quitação do saldo, você recebe os arquivos finais prontos para publicar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Pagamento, prazos e renovação ===== -->
+  <section id="condicoes" aria-labelledby="titulo-condicoes">
+    <div class="cab-secao">
+      <h2 class="titulo" id="titulo-condicoes">Pagamento, prazos e renovação.</h2>
+      <p class="intro">As condições ficam combinadas antes de começar. Aqui está o que vale para os três planos.</p>
+    </div>
+    <div class="condicoes">
+      <div class="cond c-pag revela">
+        <h3>Pagamento em duas etapas</h3>
+        <div class="metades">
+          <div><b>50%</b><span>para iniciar o ciclo</span></div>
+          <div><b>50%</b><span>após a aprovação do lote, antes da entrega dos arquivos finais</span></div>
+        </div>
+      </div>
+      <div class="cond c-prazo revela" style="--d:80ms">
+        <h3>Prazos por etapa</h3>
+        <ol class="prazos">
+          <li><span class="qt">até 3<small>dias úteis</small></span><div><h4>Pauta</h4><p>Após a confirmação da entrada e o recebimento completo do briefing e dos materiais.</p></div></li>
+          <li><span class="qt">até 7<small>dias úteis</small></span><div><h4>Conteúdos</h4><p>Após a aprovação da pauta.</p></div></li>
+          <li><span class="qt">até 2<small>dias úteis por rodada</small></span><div><h4>Ajustes</h4><p>Após o recebimento do feedback consolidado.</p></div></li>
+        </ol>
+        <p class="aviso">O tempo das suas aprovações não entra nesses prazos. Atrasos no envio dos materiais ou nas aprovações exigem atualizar o cronograma.</p>
+      </div>
+      <div class="cond c-renov revela" style="--d:160ms">
+        <h3>Renovação</h3>
+        <p>Nos ciclos seguintes, organizamos a produção com antecedência para que os conteúdos estejam aprovados antes do período de publicação. Cada ciclo é confirmado com você, mantendo o pagamento em duas etapas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sobre ===== -->
+  <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+    <div class="cab revela">
+      <img src="../img/sobre/marcelo-passos-avatar.jpg" alt="Retrato de Marcelo Passos" width="96" height="96" loading="lazy" decoding="async">
+      <h2 class="titulo" id="titulo-sobre">Quem faz</h2>
+    </div>
+    <div class="dir revela" style="--d:80ms">
+      <p>Sou Marcelo Passos, publicitário e responsável pela Passos Lab. Trabalho com mídia desde 2019 e, como executivo de mídia, participei de campanhas que, somadas, movimentaram mais de R$ 5 milhões em mídia.</p>
+      <p>Dessa trajetória veio o hábito de planejar antes de produzir: definir o objetivo, o público e o calendário, e só então criar. É assim que cada mês de conteúdo começa aqui, da pauta ao design e ao motion.</p>
+      <p><a class="lk" href="../midia/">Conheça a trajetória em mídia</a></p>
+    </div>
+  </section>
+
+  <!-- ===== Dúvidas ===== -->
+  <section id="duvidas" aria-labelledby="titulo-duvidas">
+    <div class="cab-secao">
+      <h2 class="titulo" id="titulo-duvidas">Dúvidas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Vocês publicam no meu Instagram?<i aria-hidden="true"></i></summary><p>Os planos incluem a produção e a entrega dos arquivos prontos para publicar. A publicação e o acompanhamento do perfil podem ser contratados separadamente.</p></details>
+      <details><summary>Preciso aparecer ou gravar vídeos?<i aria-hidden="true"></i></summary><p>Não. Os Reels destes planos são em motion simples, feitos com textos, fotos e elementos gráficos, sem gravação presencial. Os materiais necessários são combinados no briefing.</p></details>
+      <details><summary>Quantas telas tem um carrossel?<i aria-hidden="true"></i></summary><p>Até 5 telas cada.</p></details>
+      <details><summary>Como funcionam os ajustes?<i aria-hidden="true"></i></summary><p>São duas rodadas por lote, com os comentários reunidos em cada rodada. Mudanças no briefing e novas entregas precisam ser avaliadas separadamente.</p></details>
+      <details><summary>Quando recebo o conteúdo?<i aria-hidden="true"></i></summary><p>A pauta chega em até 3 dias úteis depois da entrada confirmada e do briefing completo, com os materiais. Com a pauta aprovada, os conteúdos ficam prontos em até 7 dias úteis, e cada rodada de ajustes leva até 2 dias úteis após o feedback consolidado. O tempo das suas aprovações não entra nessa conta, por isso o prazo total também depende do ritmo dos retornos.</p></details>
+      <details><summary>Como funciona o pagamento?<i aria-hidden="true"></i></summary><p>50% na entrada, para iniciar o ciclo, e 50% após a aprovação do lote, antes da entrega dos arquivos finais.</p></details>
+      <details><summary>Posso contratar um projeto específico?<i aria-hidden="true"></i></summary><p>Sim. Necessidades diferentes dos planos podem receber uma proposta personalizada.</p></details>
+      <details><summary>Vocês garantem seguidores ou vendas?<i aria-hidden="true"></i></summary><p>Não há garantia desses resultados. O compromisso é com o planejamento e as entregas contratadas. O desempenho também depende de fatores como oferta, público e distribuição.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== Contato ===== -->
+  <section class="contato" id="contato" aria-labelledby="titulo-contato">
+    <span class="orbita" aria-hidden="true"></span>
+    <div class="grade-ct">
+      <h2 class="titulo revela" id="titulo-contato">Vamos encontrar o&nbsp;plano <span class="enfase">para o&nbsp;seu negócio?</span></h2>
+      <div class="revela" style="--d:80ms">
+        <p class="txt">Conte o que você faz e o que precisa comunicar. A conversa ajuda a entender se um dos planos atende ao seu momento.</p>
+        <div class="acoes"><a class="btn cheio" href="https://wa.me/5571983086896?text=Ol%C3%A1%2C%20Marcelo!%20Vi%20os%20planos%20de%20conte%C3%BAdo%20no%20site%20da%20Passos%20Lab%20e%20gostaria%20de%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar no WhatsApp <span class="seta-b" aria-hidden="true">→</span><span class="sr"> (abre em nova aba)</span></a></div>
+        <p class="outros">Ou escreva para <a href="mailto:contato@passoslab.com.br">contato@passoslab.com.br</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Passos Lab · Marcelo Passos · <a href="../">Página inicial</a></span><span><button type="button" data-cookies>Cookies</button></span></footer>
+
+<script>
+(() => {
+  const raiz = document.documentElement;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Tema: mesmo comportamento da home (localStorage 'tema') */
+  document.getElementById('tema').onclick = () => { const escuro = raiz.dataset.theme !== 'light';
+    raiz.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('tema', raiz.dataset.theme); } catch (e) {} };
+
+  /* Topo e menu do celular */
+  const topo = document.getElementById('topo'), abre = document.getElementById('abre-menu');
+  const fecha = () => { topo.classList.remove('aberto'); abre.setAttribute('aria-expanded', 'false'); abre.setAttribute('aria-label', 'Abrir menu'); };
+  abre.onclick = () => { const a = topo.classList.toggle('aberto'); abre.setAttribute('aria-expanded', a); abre.setAttribute('aria-label', a ? 'Fechar menu' : 'Abrir menu'); };
+  document.querySelectorAll('#menu-cel a').forEach(a => a.addEventListener('click', fecha));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && topo.classList.contains('aberto')) { fecha(); abre.focus(); } });
+  const marcaRolagem = () => topo.classList.toggle('rolou', scrollY > 10);
+  addEventListener('scroll', marcaRolagem, { passive: true }); marcaRolagem();
+
+  /* Demonstração de motion: toca uma vez ao entrar na tela; pausa fora dela */
+  const peca = document.getElementById('peca'), bComp = document.getElementById('ver-comp'), bMov = document.getElementById('ver-mov');
+  const estado = document.getElementById('demo-estado');
+  let tocou = false, fim;
+  const marca = mov => { bMov.setAttribute('aria-pressed', mov); bComp.setAttribute('aria-pressed', !mov); };
+  const tocar = () => {
+    tocou = true; marca(true); clearTimeout(fim);
+    peca.classList.remove('tocando', 'pausado'); void peca.offsetWidth; peca.classList.add('tocando');
+    estado.textContent = 'Reproduzindo a animação, cerca de 4,5 segundos.';
+    fim = setTimeout(() => { estado.textContent = 'Fim da animação. A composição final fica na tela.'; }, 4600);
+  };
+  const compor = () => { clearTimeout(fim); peca.classList.remove('tocando', 'pausado'); marca(false); estado.textContent = 'Composição final, sem movimento.'; };
+  bMov.onclick = tocar; bComp.onclick = compor; document.getElementById('repete').onclick = tocar;
+  if (reduz) { marca(false); estado.textContent = 'Movimento reduzido ativo: a peça aparece pronta. Use “Ver em movimento” para assistir.'; }
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { peca.classList.remove('pausado'); if (!tocou && !reduz) tocar(); }
+    else if (peca.classList.contains('tocando')) peca.classList.add('pausado');
+  }, { threshold: .35 }).observe(peca);
+
+  /* Luz suave que acompanha o ponteiro (só mouse, só na moldura marcada) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduz) {
+    document.querySelectorAll('.luz').forEach(el => el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(); el.style.setProperty('--x', (e.clientX - r.left) + 'px'); el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    }));
+  }
+
+  /* Entradas discretas e linha do processo: uma vez só */
+  if (!('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.id === 'fluxo' ? 'desenha' : 'visivel'); obs.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.revela, #fluxo').forEach(el => obs.observe(el));
+  raiz.classList.add('anima');
+})();
+</script>
+</body>
+</html>
