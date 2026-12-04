@@ -313,6 +313,16 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
 .miniaturas button[aria-current="true"] { opacity: 1; outline: 2px solid var(--cor-txt); }
 .miniaturas img { aspect-ratio: 3/4; object-fit: cover; }
 .legenda-post { margin-top: 14px; color: var(--cor-txt); font: 800 22px/1.2 var(--sans); letter-spacing: -.02em; min-height: 2.4em; }
+
+/* Legendas de Instagram: texto publicável, separado do título e da ficha do case. */
+.legenda-instagram { margin-top: 20px; padding-top: 18px; border-top: 1px solid currentColor; color: inherit; }
+.legenda-instagram[hidden] { display: none; }
+.legenda-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.legenda-cab .rotulo { font-size: 13px; letter-spacing: .08em; }
+.copiar-legenda { padding: 8px 12px; border: 1px solid currentColor; border-radius: 8px; color: inherit; font: 600 14px/1.3 var(--sans); }
+.copiar-legenda:hover { text-decoration: underline; text-underline-offset: 3px; }
+.legenda-instagram .legenda-texto { font: 400 16px/1.65 var(--sans); letter-spacing: normal; white-space: pre-line; overflow-wrap: anywhere; max-width: 62ch; margin: 16px 0 0; }
+
 .lateral { display: grid; gap: 28px; }
 .celular { width: min(320px, 100%); margin: 0 auto; border-radius: 44px; padding: 12px; background: #111; box-shadow: var(--sombra); }
 .tela { border-radius: 34px; overflow: hidden; background: #fff; color: #111; }
@@ -561,6 +571,7 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="legendas-home.js"></script>
 <script>
 /* ===== Dados dos projetos: copiados do portfolio/index.html publicado (mesmas imagens em img/<id>/) ===== */
 const PROJETOS = [
@@ -849,6 +860,30 @@ document.getElementById('lista-mais').addEventListener('click', e => { const b =
 const dlg = document.getElementById('caso'), corpo = document.getElementById('caso-corpo');
 let atual = 0, slide = 0, formato = '34', origem = null;
 function blocoLista(titulo, itens) { return `<div><h3 class="rotulo">${titulo}</h3><ul>${itens.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`; }
+
+function legendaInstagram(p, chave) {
+  if (p.id === 'firmo') chave = ({ reel: 'post-03', carrossel: 'post-04' })[chave] || chave;
+  return (typeof LEGENDAS_HOME !== 'undefined' && LEGENDAS_HOME[p.id]?.[chave]) || '';
+}
+function blocoLegenda(texto, id = '') {
+  return `<section class="legenda-instagram" ${id ? `id="${id}"` : ''} ${texto ? '' : 'hidden'} aria-label="Legenda para Instagram">
+    <div class="legenda-cab"><span class="rotulo">Legenda para Instagram</span><button type="button" class="copiar-legenda">Copiar legenda</button></div>
+    <p class="legenda-texto">${esc(texto)}</p>
+  </section>`;
+}
+corpo.addEventListener('click', async e => {
+  const botao = e.target.closest('.copiar-legenda');
+  if (!botao) return;
+  const texto = botao.closest('.legenda-instagram').querySelector('.legenda-texto').textContent;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard indisponível');
+    await navigator.clipboard.writeText(texto);
+    aviso('Legenda copiada');
+  } catch (_) {
+    aviso('Não foi possível copiar. Selecione o texto da legenda para copiar.');
+  }
+});
+
 function abrirCaso(i, quem) {
   if (quem) origem = quem;
   atual = (i + LISTA.length) % LISTA.length; slide = 0;
@@ -892,6 +927,7 @@ function abrirCaso(i, quem) {
         </div>
         <p class="legenda-post" id="legenda"></p>
         <div class="miniaturas" id="minis"></div>
+        ${blocoLegenda(legendaInstagram(p, p.posts[0][0]), 'legenda-instagram-post')}
       </div>
       <div class="lateral">
         <div class="celular"><div class="tela">
@@ -907,7 +943,7 @@ function abrirCaso(i, quem) {
     </div>
     ${p.reels ? `<div class="reels">
       <div class="celular"><div class="tela"><video src="${p.reels.src}" poster="${p.reels.capa}" controls playsinline preload="none" aria-label="${esc(p.reels.titulo)}"></video></div></div>
-      <div><h3 class="rotulo">${esc(p.reels.titulo)}</h3><p>${esc(p.reels.texto)}</p><small>${esc(p.reels.credito)}</small></div>
+      <div><h3 class="rotulo">${esc(p.reels.titulo)}</h3><p>${esc(p.reels.texto)}</p><small>${esc(p.reels.credito)}</small>${blocoLegenda(legendaInstagram(p, 'reel'))}</div>
     </div>` : ''}
     ${p.carrossel ? `<section class="ci" aria-labelledby="ci-titulo">
       <div class="ci-cab">
@@ -919,6 +955,7 @@ function abrirCaso(i, quem) {
         ${p.carrossel.slides.map((t, k) => `<img src="img/${p.id}/carrossel/slide-${String(k + 1).padStart(2, '0')}.webp" alt="Slide ${k + 1} de ${p.carrossel.slides.length}: ${esc(t)}" width="720" height="960" draggable="false" loading="lazy" decoding="async">`).join('')}
       </div>
       <p class="ci-dica">Arraste para o lado: as imagens continuam de um slide para o outro.</p>
+      ${blocoLegenda(legendaInstagram(p, 'carrossel'))}
     </section>` : ''}
     <div class="proximo"><span class="rotulo">Próximo projeto</span><button id="ir-prox"><span class="rotulo">${esc(prox.segmento)}</span><b>${esc(prox.nome)} →</b></button></div>`;
   montarFaixa();
@@ -950,6 +987,10 @@ function ir(k) {
   corpo.querySelectorAll('#faixa img').forEach((im, i) => im.setAttribute('aria-hidden', i !== slide));
   corpo.querySelector('#contador').textContent = `${String(slide + 1).padStart(2, '0')} / ${String(p.posts.length).padStart(2, '0')}`;
   corpo.querySelector('#legenda').textContent = p.posts[slide][1];
+  const textoLegenda = legendaInstagram(p, p.posts[slide][0]);
+  const painelLegenda = corpo.querySelector('#legenda-instagram-post');
+  painelLegenda.hidden = !textoLegenda;
+  painelLegenda.querySelector('.legenda-texto').textContent = textoLegenda;
   corpo.querySelectorAll('#minis button').forEach((b, i) => b.setAttribute('aria-current', i === slide));
 }
 /* Carrossel infinito: slides colados (sem vão) para a imagem continuar de um para o outro.
@@ -958,7 +999,7 @@ function carrosselInfinito() {
   const tr = corpo.querySelector('#ci-trilho'), cont = corpo.querySelector('#ci-cont'), n = tr.children.length;
   const larg = () => tr.children[0].getBoundingClientRect().width || 1;
   const atualCi = () => Math.min(n - 1, Math.round(tr.scrollLeft / larg()));
-  const conta = () => { const k = atualCi(); cont.textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+  const conta = () => { if (!tr.isConnected) return; const k = atualCi(); cont.textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
     corpo.querySelector('#ci-ant').disabled = tr.scrollLeft < 4; corpo.querySelector('#ci-prox').disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; };
   const vai = d => tr.scrollTo({ left: (atualCi() + d) * larg(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   corpo.querySelector('#ci-ant').onclick = () => vai(-1);
