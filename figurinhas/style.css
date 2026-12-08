@@ -37,8 +37,60 @@ html{overflow-x:hidden}@media(max-width:700px){.how-title h2 .lime{display:inlin
 .gallery .tier-col{padding:14px}
 .gallery .msg-label{margin:12px 0 2px;font-weight:800;text-align:center}
 .price-opts.one{grid-template-columns:1fr}
-.price-card.addon{margin-top:28px}
-.addon-price{margin:0;font-size:18px}
-.addon-price strong{color:var(--lime);font-size:26px}
+.price-card.addon{margin-top:44px;display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center;border:2px solid var(--lime);box-shadow:0 0 60px #c5f54826}
+.addon-badge{display:inline-block;background:var(--lime);color:#111;font-size:12px;font-weight:800;letter-spacing:1.5px;padding:6px 12px;border-radius:30px}
+.addon h3{font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:16px 0 12px}
+.addon-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.addon-opts a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px}
+.addon-opts a:hover{border-color:var(--lime)}
+.addon-opts span,.addon-opts small{font-size:13px;color:var(--muted)}
+.addon-opts strong{color:var(--lime);font-size:32px;line-height:1.1}
+.addon-opts b{margin-top:10px;background:var(--lime);color:#111;text-align:center;padding:10px;border-radius:30px;font-size:14px}
+.addon-demo{margin:0;min-width:0}
+.addon-demo figcaption{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.compare{position:relative;aspect-ratio:653/490;border-radius:16px;overflow:hidden;user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare .compare-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare-tag{position:absolute;top:10px;background:#000b;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px}
+.compare-tag.left{left:10px}.compare-tag.right{right:10px}
+.compare-bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--lime)}
+.compare-bar i{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:var(--lime);color:#111;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid var(--lime);outline-offset:4px}
+@media(max-width:900px){.price-card.addon{display:flex;flex-direction:column;align-items:stretch;gap:0}.addon-copy{display:contents}.addon-badge{align-self:flex-start}.addon-demo{order:1}.addon-opts{order:2}}
+@media(max-width:420px){.addon-opts{grid-template-columns:1fr}.compare-tag{font-size:11px}}
 @media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.gallery{grid-template-columns:1fr}}
+
+.group-title{margin:34px 0 16px}
+.gallery .play-button{width:auto;height:auto;left:auto;top:auto;border-radius:40px;white-space:nowrap}
+.video-stage video,.sticker-message video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.gallery .video-stage:has(video[src*="10-nao-estamos"]) .play-button{top:12px;bottom:auto}
+
+/* 08/12: cards menores; duas linhas de 5 no computador */
+@media(min-width:1000px){.gallery{grid-template-columns:repeat(5,1fr);gap:14px}.gallery .tier-col{padding:8px;border-radius:16px}.gallery .tier-col .video-stage{border-radius:11px}.gallery .msg-label{font-size:14px;line-height:1.3;margin:9px 0 1px}.gallery .play-button{font-size:12px;padding:6px 11px;right:7px;bottom:7px}.gallery .video-stage:has(video[src*="10-nao-estamos"]) .play-button{top:7px;bottom:auto}.group-title{margin:24px 0 12px}}
+@media(max-width:560px){.gallery .tier-col{max-width:300px;width:100%;justify-self:center}}
+/* o clique/toque longo não chega ao vídeo: sem menu de "salvar vídeo" */
+.sticker-message video,.video-stage video{pointer-events:none}
+
+/* Logo oficial (marca-pessoal/logo/final-v3, versão lima para fundo escuro). Mínimo 140 px; sem redesenhar em texto.
+   No SVG a linha de base fica a 72,8% da altura (o resto é a descendente dos "p"). */
+.logo{--lw:160px;--lh:calc(var(--lw)*750/4521.2);display:inline-block;font-size:12px;line-height:1;letter-spacing:0;gap:0}
+.logo img{display:inline-block;width:var(--lw);height:var(--lh);max-width:none;vertical-align:calc(var(--lh)*-204.1/750)}
+.header .logo img{display:block;transform:translateY(calc(var(--lh)*.136))}
+.footer{align-items:baseline}
+@media(max-width:700px){.logo{--lw:140px}.footer{align-items:flex-start}}
+
+/* escolha do pacote: quatro opções visíveis (Essencial, Completo, depois as com personagem) */
+.packs{border:0;padding:0;margin:0 0 22px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.packs legend{font-size:12px;font-weight:700;padding:0;margin-bottom:9px}
+.order-content .packs label.pack{display:block;margin:0;position:relative;cursor:pointer}
+.packs input{position:absolute;opacity:0;pointer-events:none}
+.pack-box{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;height:100%;padding:13px 16px;border:1px solid #899f4b;border-radius:12px;background:#ffffff72}
+.pack-box b{font-size:15px}
+.pack-box small{grid-column:1;font-size:12px;color:#48592c}
+.pack-box strong{grid-column:2;grid-row:1/3;font-size:20px;white-space:nowrap}
+.pack input:checked+.pack-box{background:#171d0d;border-color:#171d0d;color:#f3f3ed}
+.pack input:checked+.pack-box small{color:#c5f548}
+.pack input:focus-visible+.pack-box{outline:3px solid #18220b;outline-offset:2px}
+@media(max-width:560px){.packs{grid-template-columns:1fr}}
