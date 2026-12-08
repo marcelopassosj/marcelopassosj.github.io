@@ -40,6 +40,12 @@
     });
   }
 
+  // Clique para o WhatsApp: evento 'clique_whatsapp' (vira conversão no GA4 / Google Ads). Só envia após o aceite.
+  window.medirWhats = function () { if (carregado && ler() === 'aceito') gtag('event', 'clique_whatsapp', { pagina: location.pathname }); };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href*="wa.me/"]')) window.medirWhats();
+  }, true);
+
   var css = '' +
     '.cc{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));' +
     'width:min(400px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:14px;' +

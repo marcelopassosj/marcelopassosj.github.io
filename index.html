@@ -80,6 +80,9 @@ header.aberto .abre-menu span::before { transform: rotate(45deg); } header.abert
 header.aberto { border-color: var(--linha); background: var(--papel); }
 header.aberto .menu-cel { opacity: 1; transform: none; visibility: visible; }
 @media (max-width: 760px) { nav.menu a { display: none; } .abre-menu { display: grid; } nav.menu { gap: 10px; } }
+nav.menu a.btn-fig { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid currentColor; border-radius: 999px; font-weight: 700; opacity: 1; }
+@media (max-width: 430px) { nav.menu { gap: 8px; } nav.menu a.btn-fig { height: 36px; padding: 0 11px; font-size: 13px; } nav.menu .tema, nav.menu .abre-menu { width: 36px; height: 36px; } .topo .logo img { width: 124px; height: auto; } }
+@media (max-width: 359px) { nav.menu .tema { display: none; } }
 @media (min-width: 761px) { .menu-cel { display: none; } }
 
 /* ===== Abertura ===== */
@@ -404,13 +407,6 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
 @media (max-width: 1100px) { .modulos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
 @media (max-width: 600px) { .modulos { grid-template-columns: 1fr; } }
 .ofertas .nota-oferta { margin-top: 28px; color: var(--pedra); font-size: 15px; max-width: 52em; }
-/* ===== Para agências e equipes (faixa discreta) ===== */
-.recrut.discreto { padding-top: 48px; padding-bottom: 48px; align-items: center; }
-.recrut.discreto h2 { font: 800 22px/1.2 var(--sans); letter-spacing: -.02em; }
-.recrut.discreto p { margin-top: 8px; font-size: 15.5px; }
-.links-equipes { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-self: end; font-size: 15px; font-weight: 600; }
-.links-equipes a { color: var(--tinta); text-underline-offset: 4px; }
-@media (max-width: 860px) { .links-equipes { justify-self: start; } }
 /* ===== Ficha do experimento (no estudo) ===== */
 .ficha-exp { grid-column: 1 / -1; border: 1px solid var(--linha); border-radius: 14px; padding: 22px 24px; }
 .ficha-exp dl { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px; }
@@ -433,12 +429,13 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
 <header class="topo" id="topo">
   <a class="logo" href="#inicio" aria-label="Passos Lab, início"><img class="lg-lima" src="marca/passos-lab-horizontal-lima.svg" alt="Passos Lab" width="157" height="26"><img class="lg-clara" src="marca/passos-lab-horizontal-clara.svg" alt="Passos Lab" width="157" height="26"></a>
   <nav class="menu" aria-label="Principal">
-    <a href="#trabalhos">Trabalhos</a><a href="midia/">Mídia</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+    <a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+    <a class="btn-fig" href="figurinhas/">Figurinhas</a>
     <button class="tema" id="tema" aria-label="Alternar tema claro e escuro"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
     <button class="abre-menu" id="abre-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-cel"><span></span></button>
   </nav>
   <nav class="menu-cel" id="menu-cel" aria-label="Menu do celular">
-    <a href="#trabalhos">Trabalhos</a><a href="midia/">Mídia</a><a href="#servicos">Serviços</a><a href="#processo">Método</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+    <a href="figurinhas/">Figurinhas</a><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#processo">Método</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
   </nav>
 </header>
 
@@ -537,14 +534,6 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
     </div>
   </section>
 
-  <section class="recrut discreto" id="equipes" aria-labelledby="titulo-equipes">
-    <div>
-      <h2 id="titulo-equipes">Para agências e equipes</h2>
-      <p>Aberto a oportunidades e colaborações em comunicação, design e mídia.</p>
-    </div>
-    <p class="links-equipes"><a href="https://www.linkedin.com/in/marcelopassosj/" target="_blank" rel="noopener">Perfil no LinkedIn<span class="sr"> (abre em nova aba)</span></a><a href="mailto:mpassosj@gmail.com?subject=Pedido%20de%20curr%C3%ADculo">Currículo por e-mail</a><a href="midia/">Conheça minha trajetória profissional</a></p>
-  </section>
-
   <section class="contato" id="contato" aria-labelledby="titulo-contato">
     <h2 class="titulo" id="titulo-contato">Entre em contato.</h2>
     <p class="cta-contato"><a class="btn cheio" href="https://wa.me/5571983086896" data-whats>Abra a conversa no WhatsApp</a></p>
@@ -552,7 +541,7 @@ dialog.caso[open] { animation: abre .45s cubic-bezier(.2,.8,.2,1); }
     <p class="onde">Lauro de Freitas, Bahia · trabalho remoto para todo o Brasil</p>
   </section>
 </main>
-<footer><span>© 2026 Marcelo Passos · <a href="midia/">Trajetória em mídia</a></span><span><button type="button" data-cookies>Cookies</button></span></footer>
+<footer><span>© 2026 Marcelo Passos</span><span><button type="button" data-cookies>Cookies</button></span></footer>
 
 <dialog class="caso" id="caso" aria-labelledby="caso-titulo">
   <div class="caso-topo">
@@ -718,7 +707,7 @@ const PROJETOS = [
         'Lista para salvar e conferir as cinco perguntas na visita técnica.',
         'Na Esquadro, as cinco respostas já vêm no contrato. Sobre a foto de uma sala reformada.',
         'Agende a visita técnica, com a assinatura da marca.'] } },
-  { id: 'assobio', nome: 'Assobio', segmento: 'Chás em folha inteira', cat: 'varejo', tipo: 'Marca fictícia', so34: true,
+  { id: 'assobio', publicar: false, nome: 'Assobio', segmento: 'Chás em folha inteira', cat: 'varejo', tipo: 'Marca fictícia', so34: true,
     fundo: '#F6F0E4', txt: '#23201C', arroba: '@assobiochas',
     desafio: "Lance uma linha de cinco chás e faça cada blend ser lembrado pelo momento do dia, numa prateleira em que todas as embalagens mostram a mesma folha verde.",
     conceito: "\"Mesma xícara. Outro chá.\" A composição nunca muda: xícara, pires, vapor e a etiqueta laranja pendurada. Muda só o traço da ilustração, um por blend: aquarela, xilogravura, nanquim, linha contínua e guache. A etiqueta é desenhada no layout e segura a marca em qualquer estilo.",
@@ -754,6 +743,9 @@ const PROJETOS = [
       texto: 'Motion feito por código. Um holerite sobe na tela, três perguntas aparecem e o marca-texto varre a linha de cada uma: hora extra, adicional noturno e FGTS. No fim, as faixas crescem até virar um bloco amarelo com a assinatura.',
       credito: 'Trilha "Real Life" (GreenRocketAudio) e efeito de marca-texto da Pixabay, sob a Pixabay Content License.' } },
 ];
+
+// Estudo com publicar: false (aguardando aceite) não aparece no site
+for (let i = PROJETOS.length; i--;) if (PROJETOS[i].publicar === false) PROJETOS.splice(i, 1);
 
 /* ===== Camada estratégica (Fase 8). Só reorganiza fatos já publicados; nada inventado. ===== */
 const EXTRA = {
