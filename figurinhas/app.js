@@ -15,3 +15,4 @@ document.querySelectorAll('.gallery video').forEach(v=>v.addEventListener('pause
 // Demonstrações: sem menu de "salvar", sem arrastar. Só atrapalha o usuário comum; a proteção de verdade é a marca-d'água.
 document.querySelectorAll('video').forEach(v=>{v.setAttribute('controlslist','nodownload');v.disablePictureInPicture=true;v.draggable=false;v.addEventListener('contextmenu',e=>e.preventDefault())});
 document.querySelectorAll('.compare input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--pos',r.value+'%')));
+const apresentacao=document.querySelector('.apresentacao video');apresentacao.addEventListener('play',()=>{silenceOthers(apresentacao);apresentacao.muted=false});document.querySelectorAll('.play-button,.sound').forEach(b=>b.addEventListener('click',()=>apresentacao.pause()));
