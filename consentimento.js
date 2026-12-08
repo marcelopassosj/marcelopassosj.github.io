@@ -1,12 +1,13 @@
-/* Consentimento de cookies + Google Analytics 4 (Consent Mode, modo básico).
-   Nada do Google é carregado antes do aceite: o gtag.js só entra na página quando a pessoa clica em "Aceitar"
+/* Consentimento de cookies + Google Analytics 4 (Consent Mode, modo básico) + Meta Pixel.
+   Nada do Google nem da Meta é carregado antes do aceite: o gtag.js só entra na página quando a pessoa clica em "Aceitar"
    (ou já tinha aceitado antes). A escolha fica em localStorage ('consentimento-analytics' = 'aceito' | 'recusado').
    Cores: usa as variáveis de cada página (--papel-2, --tinta, --pedra, --acento, --linha) ou as sobrescritas
    --cc-fundo, --cc-tinta, --cc-apoio, --cc-acento, --cc-acento-txt, --cc-linha. Um botão/link com [data-cookies]
    reabre o aviso para a pessoa mudar a escolha. */
 (function () {
   var GA_ID = 'G-WE7LX92542'; // ← código de medição da propriedade GA4 do portfólio
-  var CHAVE = 'consentimento-analytics';
+  var PIXEL_ID = '1147314284851604'; // Meta Pixel (anúncios)
+  var CHAVE = 'consentimento-cookies-v2'; // v2: o aceite passou a incluir publicidade, então o aviso volta a perguntar
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -15,8 +16,20 @@
   function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
   function gravar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
 
+  var pixel = false;
+  function ativarPixel() {
+    if (pixel) { window.fbq('consent', 'grant'); return; }
+    pixel = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    b.head.appendChild(t)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+
   var carregado = false;
   function ativar() {
+    ativarPixel();
     gtag('consent', 'update', { analytics_storage: 'granted' });
     if (carregado || !/^G-[A-Z0-9]+$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
     carregado = true;
@@ -27,11 +40,12 @@
     gtag('config', GA_ID);
   }
   function desativar() {
+    if (pixel) window.fbq('consent', 'revoke');
     gtag('consent', 'update', { analytics_storage: 'denied' });
-    // apaga os cookies _ga* que o Analytics tenha criado neste domínio
+    // apaga os cookies _ga* (Analytics) e _fb* (Meta) criados neste domínio
     document.cookie.split(';').forEach(function (c) {
       var nome = c.split('=')[0].trim();
-      if (/^_ga/.test(nome)) {
+      if (/^_(ga|fb)/.test(nome)) {
         var h = location.hostname;
         document.cookie = nome + '=; Max-Age=0; path=/';
         document.cookie = nome + '=; Max-Age=0; path=/; domain=' + h;
@@ -41,7 +55,11 @@
   }
 
   // Clique para o WhatsApp: evento 'clique_whatsapp' (vira conversão no GA4 / Google Ads). Só envia após o aceite.
-  window.medirWhats = function () { if (carregado && ler() === 'aceito') gtag('event', 'clique_whatsapp', { pagina: location.pathname }); };
+  window.medirWhats = function () {
+    if (ler() !== 'aceito') return;
+    if (carregado) gtag('event', 'clique_whatsapp', { pagina: location.pathname });
+    if (pixel) window.fbq('track', 'Contact');
+  };
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('a[href*="wa.me/"]')) window.medirWhats();
   }, true);
@@ -70,7 +88,7 @@
     caixa = document.createElement('div');
     caixa.className = 'cc'; caixa.hidden = true;
     caixa.setAttribute('role', 'region'); caixa.setAttribute('aria-label', 'Aviso de cookies');
-    caixa.innerHTML = '<p><strong>Este site usa cookies</strong><span>Utilizamos cookies para analisar o tráfego e melhorar a sua experiência de navegação. Ao clicar em "Aceitar", você concorda com o uso de cookies de análise, conforme a Lei Geral de Proteção de Dados (LGPD).</span></p>' +
+    caixa.innerHTML = '<p><strong>Este site usa cookies</strong><span>Utilizamos cookies de análise (Google) e de publicidade (Meta) para medir o tráfego, melhorar sua navegação e mostrar anúncios. Ao clicar em "Aceitar", você concorda com esse uso, conforme a Lei Geral de Proteção de Dados (LGPD).</span></p>' +
       '<div class="cc-botoes"><button type="button" class="cc-nao">Recusar</button><button type="button" class="cc-sim">Aceitar</button></div>';
     document.body.appendChild(caixa);
     caixa.querySelector('.cc-sim').addEventListener('click', function () { gravar('aceito'); ativar(); fechar(); });
