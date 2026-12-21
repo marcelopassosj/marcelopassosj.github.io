@@ -105,34 +105,41 @@ const S=[
 document.getElementById('svcs').innerHTML=S.map(s=>'<div class="svc"><h3>'+s.t+'</h3><p>'+s.d+'</p><ul>'+s.i.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
 
 const card=document.getElementById('card'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),ff=document.getElementById('ff');
-// Cada quadro tem a direção real do olhar (x: esquerda/direita, y: baixo/cima), medida por detecção de rosto
-const TS=440,COLS=16,P=[[0.0, -0.0], [-0.04, -0.0], [-0.09, -0.0], [-0.125, -0.013], [-0.155, -0.026], [-0.227, -0.039], [-0.251, -0.069], [-0.3, -0.088], [-0.327, -0.115], [-0.365, -0.124], [-0.418, -0.133], [-0.444, -0.185], [-0.565, -0.228], [-0.613, -0.352], [-0.617, -0.442], [-0.651, -0.501], [-0.695, -0.514], [-0.782, -0.538], [-0.806, -0.582], [-0.859, -0.589], [-0.927, -0.592], [-0.97, -0.596], [-1.011, -0.596], [-1.135, -0.588], [-1.096, -0.57], [-1.096, -0.538], [-1.096, -0.484], [-1.008, -0.477], [-1.036, -0.397], [-1.036, -0.323], [-1.036, -0.278], [-1.099, -0.175], [-1.1, -0.085], [-1.152, -0.014], [-1.192, -0.001], [-1.192, 0.059], [-1.192, 0.2], [-1.005, 0.215], [-0.973, 0.362], [-0.92, 0.415], [-0.895, 0.445], [-0.871, 0.518], [-0.87, 0.615], [-0.87, 0.724], [-0.773, 0.724], [-0.773, 0.778], [-0.711, 0.817], [-0.643, 0.849], [-0.609, 0.869], [-0.523, 0.883], [-0.466, 0.883], [-0.427, 0.909], [-0.385, 0.909], [-0.35, 0.868], [-0.317, 0.859], [-0.251, 0.868], [-0.216, 0.911], [-0.173, 0.929], [-0.115, 0.911], [-0.043, 0.909], [-0.041, 0.86], [-0.035, 0.819], [0.095, 0.759], [0.13, 0.721], [0.176, 0.759], [0.227, 0.762], [0.285, 0.762], [0.324, 0.762], [0.37, 0.789], [0.434, 0.819], [0.507, 0.819], [0.54, 0.79], [0.56, 0.744], [0.567, 0.52], [0.587, 0.47], [0.59, 0.359], [0.637, 0.351], [0.648, 0.233], [0.669, 0.159], [0.737, 0.137], [0.783, 0.052], [0.825, 0.052], [0.858, 0.08], [0.917, 0.08], [0.957, 0.076], [0.981, 0.034], [0.945, 0.025], [0.943, -0.043], [0.943, -0.118], [0.897, -0.143], [0.886, -0.212], [0.879, -0.313], [0.877, -0.385], [0.866, -0.478], [0.87, -0.51], [0.87, -0.564], [0.887, -0.698], [0.92, -0.749], [0.92, -0.802], [0.887, -0.88], [0.782, -0.884], [0.747, -0.926], [0.666, -1.002], [0.635, -1.026], [0.581, -1.026], [0.536, -1.031], [0.495, -1.031], [0.477, -1.055], [0.421, -1.066], [0.383, -1.095], [0.351, -1.098], [0.311, -1.089], [0.306, -1.137], [0.311, -1.199], [0.209, -1.209], [0.077, -1.209], [0.052, -1.187], [0.015, -1.153], [-0.019, -1.153], [-0.046, -1.13], [-0.075, -1.093], [-0.089, -1.061], [-0.131, -1.049], [-0.169, -1.061], [-0.215, -1.085], [-0.258, -1.085], [-0.28, -1.062], [-0.315, -1.048], [-0.353, -1.044], [-0.373, -1.005], [-0.392, -0.978], [-0.402, -0.949], [-0.426, -0.872], [-0.437, -0.843], [-0.47, -0.806], [-0.51, -0.795], [-0.579, -0.728], [-0.653, -0.705], [-0.655, -0.669], [-0.658, -0.625], [-0.693, -0.589], [-0.734, -0.587], [-0.783, -0.483], [-0.827, -0.424], [-0.886, -0.421], [-0.886, -0.366], [-0.886, -0.281], [-0.885, -0.222], [-0.885, -0.189], [-0.949, -0.145], [-0.974, -0.111], [-0.974, -0.056], [-0.003, -0.041], [-0.02, -0.068], [-0.06, -0.075], [-0.093, -0.07], [-0.13, -0.071], [-0.185, -0.043], [-0.289, -0.047], [-0.323, -0.036], [-0.335, 0.02], [-0.353, 0.085], [-0.316, 0.123], [-0.31, 0.163], [-0.294, 0.28], [-0.279, 0.398], [-0.273, 0.436], [-0.279, 0.494], [-0.273, 0.552], [-0.285, 0.59], [-0.249, 0.59], [-0.218, 0.561], [-0.17, 0.545], [-0.139, 0.522], [-0.103, 0.511], [-0.059, 0.511], [-0.039, 0.484], [-0.014, 0.46], [0.032, 0.455], [0.07, 0.439], [0.113, 0.443], [0.142, 0.453], [0.181, 0.453], [0.208, 0.43], [0.242, 0.414], [0.28, 0.365], [0.332, 0.267], [0.358, 0.247], [0.358, 0.21], [0.442, 0.144], [0.462, 0.063], [0.505, 0.023], [0.505, -0.04], [0.505, -0.07], [0.469, -0.107], [0.456, -0.142], [0.425, -0.18], [0.314, -0.18], [0.236, -0.166], [0.1, -0.18], [-0.059, -0.197], [-0.104, -0.197], [-0.15, -0.197], [-0.187, -0.178], [-0.236, -0.178], [-0.262, -0.196], [-0.303, -0.19], [-0.36, -0.166], [-0.41, -0.171], [-0.415, -0.204], [-0.38, -0.209], [-0.366, -0.243], [-0.332, -0.266], [-0.295, -0.301], [-0.244, -0.314], [-0.214, -0.307], [-0.194, -0.33], [-0.148, -0.355], [-0.102, -0.355], [0.004, -0.271], [0.048, -0.271], [0.086, -0.279], [0.107, -0.247], [0.162, -0.218], [0.17, -0.176], [0.146, -0.157], [0.1, -0.108], [-0.001, -0.12]];
-const atlas=new Image();let ready=false;atlas.onload=()=>{ready=true;ff.style.opacity=0};atlas.src='atlas3.webp';
+const TS=440,RINGS=[{src:'atlas2.webp',cols:10,angs:[345.0, 348.33, 351.67, 355.0, 356.67, 358.33, 0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 126.67, 133.33, 140.0, 146.67, 153.33, 160.0, 166.67, 173.33, 180.0, 183.33, 186.67, 190.0, 193.33, 196.67, 200.0, 200.56, 201.11, 201.67, 202.22, 202.78, 203.33, 203.89, 204.44, 205.0, 205.83, 206.67, 207.5, 208.33, 209.17, 210.0, 210.83, 211.67, 212.5, 213.33, 214.17, 215.0, 219.17, 223.33, 227.5, 231.67, 235.83, 240.0, 244.17, 248.33, 252.5, 256.67, 260.83, 265.0, 269.17, 273.33, 277.5, 281.67, 285.83, 290.0, 296.67, 303.33, 310.0]},{src:'atlas.webp',cols:14,angs:[180.0, 177.5, 175.0, 172.5, 170.0, 167.5, 165.0, 162.5, 160.0, 157.5, 155.0, 152.5, 150.0, 148.33, 146.67, 145.0, 143.33, 141.67, 140.0, 138.33, 136.67, 135.0, 133.33, 131.67, 130.0, 128.33, 126.67, 125.0, 123.33, 121.67, 120.0, 118.33, 116.67, 115.0, 113.33, 111.67, 110.0, 108.75, 107.5, 106.25, 105.0, 103.75, 102.5, 101.25, 100.0, 98.75, 97.5, 96.25, 95.0, 94.17, 93.33, 92.5, 91.67, 90.83, 90.0, 87.5, 85.0, 82.5, 80.0, 77.5, 75.0, 72.5, 70.0, 67.5, 65.0, 62.5, 60.0, 55.83, 51.67, 47.5, 43.33, 39.17, 35.0, 32.5, 30.0, 27.5, 25.0, 22.5, 20.0, 18.33, 16.67, 15.0, 13.33, 11.67, 10.0, 9.17, 8.33, 7.5, 6.67, 5.83, 5.0, 3.33, 1.67, 0.0, 358.33, 356.67, 355.0, 353.33, 351.67, 350.0, 348.33, 346.67, 345.0, 343.33, 341.67, 340.0, 338.33, 336.67, 335.0, 332.5, 330.0, 327.5, 325.0, 322.5, 320.0, 317.5, 315.0, 312.5, 310.0, 307.5, 305.0, 303.33, 301.67, 300.0, 298.33, 296.67, 295.0, 293.33, 291.67, 290.0, 288.33, 286.67, 285.0, 283.33, 281.67, 280.0, 278.33, 276.67, 275.0, 273.33, 271.67, 270.0, 268.33, 266.67, 265.0, 262.5, 260.0, 257.5, 255.0, 252.5, 250.0, 247.5, 245.0, 242.5, 240.0, 237.5, 235.0, 231.67, 228.33, 225.0, 221.67, 218.33, 215.0, 212.5, 210.0, 207.5, 205.0, 202.5, 200.0, 198.33, 196.67, 195.0, 193.33, 191.67, 190.0, 188.33, 186.67, 185.0, 183.33, 181.67]}];
+RINGS.forEach(r=>{r.D=r.angs.map((a,i)=>[a,i]).sort((p,q)=>p[0]-q[0]);r.img=new Image();r.ok=false;r.img.onload=()=>{r.ok=true};r.img.src=r.src});
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let T={x:0,y:0},p={x:0,y:0},v={x:0,y:0},cur=0,prev=0,fade=1,lastT=performance.now();
-function nearest(x,y){let b=0,bd=1e9;for(let i=0;i<P.length;i++){const dx=P[i][0]-x,dy=P[i][1]-y,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;b=i}}return b}
-function tile(i,al){ctx.globalAlpha=al;ctx.drawImage(atlas,(i%COLS)*TS,Math.floor(i/COLS)*TS,TS,TS,0,0,TS,TS)}
-function render(){if(!ready)return;if(fade<1){tile(prev,1);tile(cur,fade)}else tile(cur,1);ctx.globalAlpha=1}
-function setTarget(x,y){const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}T.x=x;T.y=y}
-function aim(cx0,cy0){const r=card.getBoundingClientRect(),cx=r.left+r.width*.49,cy=r.top+r.height*.33;
-  const dx=cx0-cx,dy=cy0-cy,dist=Math.hypot(dx,dy)||1,m=Math.max(0,(dist-r.width*.05))/(r.width*.7);
-  setTarget(dx/dist*m,-dy/dist*m)}
-function tick(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  const w=11;for(const k of['x','y']){const a=w*w*(T[k]-p[k])-2*w*v[k];v[k]+=a*dt;p[k]+=v[k]*dt}
-  const n=nearest(p.x,p.y);if(n!==cur){prev=fade<.5?prev:cur;cur=n;fade=0}
-  if(fade<1)fade=Math.min(1,fade+dt/.09);render();
-  card.style.setProperty('--gx',(50+p.x*40)+'%');card.style.setProperty('--gy',(30-p.y*30)+'%')}
-if(still){atlas.onload=()=>{ready=true;ff.style.opacity=0;render()}}else{
+let ang=180,goalAng=180,str=0,goalStr=0,last='';
+function pick(r,a){const D=r.D,N=D.length;let j=D.findIndex(x=>x[0]>a);if(j<0)j=0;const i=(j-1+N)%N;
+  let a0=D[i][0],a1=D[j][0];if(a1<=a0)a1+=360;const aa=a<a0?a+360:a;let f=(aa-a0)/(a1-a0||1);if(a1-a0>10)f=f<.5?0:1;return [D[i][1],D[j][1],f]}
+function draw(r,a,al){const [i,j,f]=pick(r,a);
+  ctx.globalAlpha=al;ctx.drawImage(r.img,(i%r.cols)*TS,Math.floor(i/r.cols)*TS,TS,TS,0,0,TS,TS);
+  ctx.globalAlpha=al*f;ctx.drawImage(r.img,(j%r.cols)*TS,Math.floor(j/r.cols)*TS,TS,TS,0,0,TS,TS)}
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function show(a,s){const ok=RINGS[0].ok&&RINGS[1].ok;
+  // s: 0 = olhando de frente, 1 = giro completo
+  const wFront=ok?1-sm((s-.1)/.1):1, wOuter=sm((s-.48)/.12);
+  ff.style.opacity=wFront;if(!ok)return;a=((a%360)+360)%360;
+  const key=a.toFixed(1)+':'+wOuter.toFixed(2);if(key===last)return;last=key;
+  draw(RINGS[0],a,1);if(wOuter>0)draw(RINGS[1],a,wOuter);ctx.globalAlpha=1}
+function aim(x,y){const r=card.getBoundingClientRect(),cx=r.left+r.width*.49,cy=r.top+r.height*.33;
+  const dx=x-cx,dy=y-cy,dist=Math.hypot(dx,dy);
+  goalAng=Math.atan2(-dy,dx)*180/Math.PI;goalStr=Math.min(1,Math.max(0,(dist-r.width*.06)/(r.width*.6)));}
+let va=0,vs=0,lastT=performance.now();
+// mola criticamente amortecida: acelera e freia sem passar do ponto
+function step(){const now=performance.now(),dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  const wa=str<.15?16:9,ws=8,dA=((goalAng-ang+540)%360)-180;
+  va+=(wa*wa*dA-2*wa*va)*dt;ang+=va*dt;vs+=(ws*ws*(goalStr-str)-2*ws*vs)*dt;str+=vs*dt;}
+if(still){show(180,0)}else{
   let moved=false,t=0;
   addEventListener('pointermove',e=>{moved=true;aim(e.clientX,e.clientY)});
-  addEventListener('touchmove',e=>{const q=e.touches[0];if(q){moved=true;aim(q.clientX,q.clientY)}},{passive:true});
-  document.addEventListener('mouseleave',()=>setTarget(0,0));
+  addEventListener('touchmove',e=>{const p=e.touches[0];if(p){moved=true;aim(p.clientX,p.clientY)}},{passive:true});
+  document.addEventListener('mouseleave',()=>{goalStr=0});
   const gb=document.getElementById('gyro');
   if(matchMedia('(hover: none)').matches&&'DeviceOrientationEvent' in window){
-    gb.hidden=false;let b0=null,g0=null,gx=0,gy=0;
-    const onOri=e=>{if(e.gamma==null)return;if(b0===null){b0=e.beta;g0=e.gamma}
+    gb.hidden=false;let b0=null;
+    let g0=null,gx=0,gy=0;const onOri=e=>{if(e.gamma==null)return;if(b0===null){b0=e.beta;g0=e.gamma}
       const rx=Math.max(-1,Math.min(1,(e.gamma-g0)/25)),ry=Math.max(-1,Math.min(1,(e.beta-b0)/20));
-      gx+=(rx-gx)*.2;gy+=(ry-gy)*.2;moved=true;setTarget(gx,gy)};
+      gx+=(rx-gx)*.2;gy+=(ry-gy)*.2;moved=true;goalAng=Math.atan2(gy,gx)*180/Math.PI;goalStr=Math.min(1,Math.hypot(gx,gy));};
     gb.addEventListener('click',async()=>{
       try{const R=DeviceOrientationEvent.requestPermission;
         if(typeof R==='function'&&(await R.call(DeviceOrientationEvent))==='denied')throw 0;
@@ -141,9 +148,12 @@ if(still){atlas.onload=()=>{ready=true;ff.style.opacity=0;render()}}else{
       }catch(_){gb.textContent='Toque no avatar para guiar'}
     });
   }
-  (function loop(now){
-    if(!moved){t+=.01;const r=.55+.4*Math.sin(t*.7);setTarget(Math.cos(t)*r,Math.sin(t)*r)}
-    tick(now||performance.now());requestAnimationFrame(loop)})();
+  (function loop(){
+    if(!moved){t+=.006;goalAng=180-t*360/Math.PI;goalStr=.5+.5*Math.sin(t*1.3)}
+    step();show(ang,str);
+    const tx=Math.cos(ang*Math.PI/180)*str,ty=-Math.sin(ang*Math.PI/180)*str;
+    card.style.setProperty('--gx',(50+tx*40)+'%');card.style.setProperty('--gy',(30+ty*30)+'%');
+    requestAnimationFrame(loop)})();
 }
 }
 </script>
