@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponte Idiomas · estudo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ponte.css">
+</head>
+<body>
+<a class="skip" href="#conversa">Pular para a conversa</a>
+
+<div class="estudo" role="note">
+  <span><strong>Estudo fictício</strong> da Passos Lab. A Ponte Idiomas não existe; dados e horários são ilustrativos.</span>
+  <a href="../../index.html" target="_top">Voltar ao portfólio</a>
+</div>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Ponte, início"><span class="marca-balao">Ponte</span></a>
+  <nav aria-label="Seções">
+    <a href="#turma">Turma</a>
+    <a href="#rotina">Rotina</a>
+    <a href="#escola">Escola</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <div class="palco">
+  <section class="abertura">
+    <h1>Seu próximo idioma começa com uma <mark>conversa.</mark></h1>
+    <p class="lead">Escola de inglês na Barra, em Salvador. Turmas de quatro pessoas e aulas online ao vivo.</p>
+  </section>
+
+  <section id="conversa" class="conversa" aria-labelledby="conversa-titulo">
+    <h2 id="conversa-titulo" class="sr">Experimente uma conversa</h2>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="respostas" id="respostas" role="group" aria-label="Escolha sua resposta"></div>
+    <div class="explica" id="explica" hidden></div>
+  </section>
+  </div>
+
+  <section id="turma" class="turma" aria-labelledby="turma-titulo">
+    <div class="turma-texto">
+      <p class="chapeu">Como é a aula</p>
+      <h2 id="turma-titulo">Turma pequena é assim: <mark>todo mundo fala.</mark></h2>
+      <p>Você passa a aula conversando, não só ouvindo. Com quatro alunos na sala virtual, a vez de falar volta para você o tempo todo.</p>
+    </div>
+    <div class="sala" role="img" aria-label="Sala virtual ao vivo: uma professora e quatro alunos em videochamada. A moldura limão indica quem está falando. Imagens geradas por IA; pessoas fictícias.">
+      <div class="sala-barra"><span></span><span></span><span></span><em>Sala ao vivo · 4 alunos</em></div>
+      <div class="sala-grade" id="sala-grade"></div>
+      <p class="sala-legenda">A vez de falar circula pela turma. Imagens geradas por IA (Gemini). Pessoas fictícias.</p>
+    </div>
+  </section>
+
+  <section id="rotina" class="rotina" aria-labelledby="rotina-titulo">
+    <h2 id="rotina-titulo">Ao vivo, no horário da <mark>sua rotina.</mark></h2>
+    <p>De segunda a sábado, das 7h às 22h. Você escolhe o horário toda semana.</p>
+    <ol class="dia" aria-label="Faixa de horários de aula">
+      <li><span>7h</span>antes do trabalho</li>
+      <li><span>12h</span>no almoço</li>
+      <li><span>19h</span>depois do expediente</li>
+      <li><span>22h</span>última turma</li>
+    </ol>
+
+    <div class="situacoes">
+      <article class="situacao">
+        <p class="chapeu">Inglês para viagem · 8 semanas</p>
+        <h3>Aeroporto, hotel e restaurante</h3>
+        <p>Simulação em toda aula, com as frases que você vai usar de verdade.</p>
+      </article>
+      <article class="situacao erro">
+        <p class="chapeu">Erro comum</p>
+        <h3>Idade em inglês se diz com <em>to be</em></h3>
+        <p><s>I have 30 years.</s> <strong>I'm 30.</strong></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="escola" class="escola" aria-labelledby="escola-titulo">
+    <h2 id="escola-titulo">Quem ensina <mark>já morou lá fora.</mark></h2>
+    <p>Professores que viveram em Londres, Dublin, Toronto e Madri. Sotaque de verdade na sala.</p>
+    <ul class="cidades" aria-label="Cidades onde os professores moraram">
+      <li>Londres</li><li>Dublin</li><li>Toronto</li><li>Madri</li>
+    </ul>
+    <div class="convite">
+      <div>
+        <h3>Descubra seu nível em 15 minutos</h3>
+        <p>Teste online e gratuito. No fim, você recebe a turma ideal para começar.</p>
+      </div>
+      <button type="button" class="cta" id="cta">Conhecer as turmas</button>
+      <p class="cta-aviso" id="cta-aviso" hidden>Esta é uma prévia de estudo: não há inscrições nem contato real.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Ponte Idiomas é um estudo conceitual da Passos Lab. Escola, preços, horários e professores são fictícios. Nenhum aluno, depoimento ou resultado real é apresentado.</p>
+</footer>
+
+<script src="ponte.js"></script>
+</body>
+</html>

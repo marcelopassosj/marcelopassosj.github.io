@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.tema==="light"?"light":"dark"}catch(e){}</script>
+<title>Vão · estudo de caso · Passos Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Instrument Sans',Arial,sans-serif;background:#25272D;color:#F1EFE9;line-height:1.55}
+:root[data-theme=light] body{background:#F6F5F1;color:#17191C}
+a{color:inherit}a:focus-visible,img:focus-visible,.tira:focus-visible{outline:3px solid #6C86FF;outline-offset:2px}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#F3F1EA;color:#17191C;border-bottom:4px solid #D6F25C}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;font-weight:600}header a{text-decoration:none}header img{height:22px;display:block}
+.topo{padding-block:56px 32px}small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8EA0FF}:root[data-theme=light] small{color:#2442D6}
+h1,h2{font-family:'Archivo',Arial,sans-serif;letter-spacing:-.03em;line-height:1.05}h1{font-size:clamp(2.8rem,9vw,6rem);margin:10px 0 18px}h2{font-size:1.8rem;margin:64px 0 18px}
+.lead{font-size:1.2rem;max-width:58ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}.duo h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;opacity:.65;margin-bottom:8px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.posts img,.tira img{border-radius:10px;cursor:zoom-in}.posts img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}figcaption{font-size:.88rem;opacity:.75;padding-top:8px}
+.tira{display:flex;overflow-x:auto;scrollbar-color:#2442D6 transparent}.tira img{height:440px;aspect-ratio:3/4;flex:none;border-radius:0}
+.lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}.lista li{border-top:3px solid #2442D6;padding-top:12px}
+.cores{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cores i{display:block;height:84px;border-radius:10px;border:1px solid #8886;margin-bottom:8px}.cores b,.cores span{display:block}.cores span{font:.85rem 'IBM Plex Mono',monospace;opacity:.7}
+.hip{margin-top:64px;padding:24px;border-radius:16px;background:#2442D6;color:#fff}
+.fim{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block:48px;font-weight:700}.nota{font-size:.85rem;opacity:.7;margin-top:18px}
+@media(max-width:700px){.duo,.lista{grid-template-columns:1fr}.posts,.cores{grid-template-columns:1fr 1fr}.tira img{height:auto;width:72vw}}
+.visor{margin:auto;border:0;padding:0;background:transparent;color:#fff;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;overflow:hidden}
+.visor::backdrop{background:#101115ee}
+.visor[open]{display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr) auto;gap:10px;padding:14px;align-items:center}
+.visor img{grid-area:2/2;max-width:100%;max-height:100%;margin:auto;border-radius:8px;min-height:0;height:100%;object-fit:contain}
+.visor button{font:600 1.4rem 'Instrument Sans',sans-serif;width:46px;height:46px;border-radius:50%;border:1px solid #fff8;background:#25272D;color:#fff;cursor:pointer}
+.visor button:focus-visible{outline:3px solid #D6F25C}
+.visor .x{grid-area:1/3}.visor .ant{grid-area:2/1}.visor .prox{grid-area:2/3}
+.visor p{grid-area:3/1/4/4;text-align:center;font-size:.9rem;margin:0}
+@media(max-width:600px){.visor[open]{gap:6px;padding:8px}.visor img{grid-area:2/1/3/4}.visor .ant{grid-area:3/1}.visor .prox{grid-area:3/3}.visor p{grid-area:3/2}}
+
+.palco{position:relative;padding:0 9% 12px 0}
+.note .tela{aspect-ratio:1280/800;border:12px solid #0d0e10;border-bottom-width:18px;border-radius:18px 18px 0 0;background:#0d0e10}
+.note i{display:block;height:16px;margin:0 -4%;background:linear-gradient(#d9dbe0,#8d9099);border-radius:2px 2px 16px 16px;box-shadow:0 18px 30px #0006}
+.fone{position:absolute;right:0;bottom:0;width:21%}
+.fone .tela{aspect-ratio:390/800;border:8px solid #0d0e10;border-radius:28px;background:#0d0e10;box-shadow:0 18px 40px #0008}
+.tela{position:relative;overflow:hidden}.tela iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;width:100%;height:100%}
+@media(max-width:700px){.note{display:none}.palco{padding:0}.fone{position:static;width:min(82%,310px);margin:auto}}
+.posts img:focus-visible,.tira img:focus-visible{outline:3px solid #6C86FF;outline-offset:-3px}
+</style><meta name="description" content="Vão: estudo de caso com marca fictícia, por Marcelo Passos, Passos Lab.">
+<link rel="canonical" href="https://passoslab.com.br/vao">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vão · estudo de caso · Passos Lab"><meta property="og:description" content="Vão: estudo de caso com marca fictícia, por Marcelo Passos, Passos Lab.">
+<meta property="og:url" content="https://passoslab.com.br/vao"><meta property="og:image" content="https://passoslab.com.br/og-marcelo-passos.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<style>:root{--cc-fundo:#F3F1EA;--cc-tinta:#17191C;--cc-apoio:#4a4d55;--cc-acento:#D6F25C;--cc-acento-txt:#17191C;--cc-linha:#0002}</style>
+<script src="consentimento.js" defer></script>
+</head><body>
+<header><div class="w"><a href="index.html" aria-label="Passos Lab, início"><img src="assets/passos-lab-horizontal-clara.svg" alt="Passos Lab"></a><a href="index.html#trabalhos">← Trabalhos</a></div></header>
+<main class="w"><div class="topo"><small>Estudo de caso · marca fictícia · arquitetura e interiores</small><h1>Espaço para a vida acontecer.</h1><p class="lead">Um estúdio de interiores fictício. No site, dá para ver projetos, comparar antes e depois e explorar em 3D.</p><p style="margin-top:24px"><a href="sites/vao/index.html" target="_blank" rel="noopener" style="display:inline-block;background:#2442D6;color:#fff;border-radius:99px;padding:13px 22px;font-weight:700;text-decoration:none">Abrir o site ↗</a></p></div><h2>O site</h2><p>Funciona aqui dentro: clique e role na tela.</p><br><div class="palco"><div class="note"><div class="tela" data-w="1280"><iframe src="sites/vao/index.html" title="Site do Vão no computador" loading="lazy"></iframe></div><i></i></div>
+<div class="fone"><div class="tela" data-w="390"><iframe src="sites/vao/index.html" title="Site do Vão no celular" loading="lazy"></iframe></div></div></div><h2>Peças para redes sociais</h2><div class="posts"><img src="assets/vao-post1.png" alt="Peça 1 do Vão para redes sociais" loading="lazy"><img src="assets/vao-post2.png" alt="Peça 2 do Vão para redes sociais" loading="lazy"><img src="assets/vao-post3.png" alt="Peça 3 do Vão para redes sociais" loading="lazy"><img src="assets/vao-post4.png" alt="Peça 4 do Vão para redes sociais" loading="lazy"><img src="assets/vao-post5.png" alt="Peça 5 do Vão para redes sociais" loading="lazy"><img src="assets/vao-post6.png" alt="Peça 6 do Vão para redes sociais" loading="lazy"></div><p class="nota">Estudo autoral com marca fictícia e imagens geradas com IA. Não há cliente nem resultado real.</p>
+<div class="fim"><a href="index.html#trabalhos">← Voltar aos trabalhos</a><a href="index.html#contato">Quer conversar? →</a></div>
+</main>
+<dialog class="visor" aria-label="Peça ampliada"><button class="x" type="button" aria-label="Fechar">×</button><button class="ant" type="button" aria-label="Peça anterior">‹</button><img alt=""><button class="prox" type="button" aria-label="Próxima peça">›</button><p aria-live="polite"></p></dialog>
+<script>
+(()=>{const d=document.querySelector('.visor'),im=d.querySelector('img'),n=d.querySelector('p');let lista=[],i=0;
+const ver=k=>{i=(k+lista.length)%lista.length;im.src=lista[i].src;im.alt=lista[i].alt;n.textContent=(i+1)+' / '+lista.length};
+const abrir=el=>{lista=[...el.parentElement.querySelectorAll('img')];ver(lista.indexOf(el));d.showModal()};
+let x0=0,arrastou=false;
+document.querySelectorAll('.posts img,.tira img').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Ampliar: '+el.alt);
+el.addEventListener('pointerdown',e=>x0=e.clientX);
+el.addEventListener('click',e=>{if(Math.abs(e.clientX-x0)<8||!e.detail)abrir(el)});
+el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir(el)}})});
+d.querySelector('.x').onclick=()=>d.close();d.querySelector('.ant').onclick=()=>ver(i-1);d.querySelector('.prox').onclick=()=>ver(i+1);
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ver(i-1);if(e.key==='ArrowRight')ver(i+1)});
+let t=0;d.addEventListener('touchstart',e=>t=e.touches[0].clientX,{passive:true});
+d.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-t;if(Math.abs(dx)>50)ver(i+(dx<0?1:-1))});
+})();
+</script>
+<script>
+const escala=new ResizeObserver(es=>es.forEach(({target:t,contentRect:c})=>{const f=t.firstElementChild,w=+t.dataset.w;if(!c.width)return;const k=c.width/w;f.style.width=w+'px';f.style.height=c.height/k+'px';f.style.transform='scale('+k+')'}));
+document.querySelectorAll('.tela').forEach(t=>escala.observe(t));
+</script><p style="text-align:center;padding:14px"><button type="button" data-cookies style="background:none;border:0;color:inherit;font:inherit;font-size:.85rem;text-decoration:underline;opacity:.7;cursor:pointer">Cookies</button></p></body></html>

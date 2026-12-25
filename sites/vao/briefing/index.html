@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simular um briefing · Vão Studio (estudo fictício)</title>
+<meta name="description" content="Briefing demonstrativo em três passos, sem envio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323211E'/%3E%3Cpath d='M8 8h6v16H8zM18 8h6v16h-6z' fill='%23F3EFE8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/vao.css?v=mx5821yk">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/vao.js?v=mx5821yk" defer></script>
+<script src="../assets/briefing.js?v=mx5821yk" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p class="faixa-estudo"><strong>Estudo de portfólio da Passos Lab.</strong> Escritório e projetos fictícios. <a href="../../../index.html#estudo" target="_top">Ver o case</a></p>
+<header class="topo">
+  <a class="logo" href="../index.html" aria-label="Vão Studio, início"><span class="logo-marca" aria-hidden="true"></span>Vão Studio<span class="logo-sub">Interiores</span></a>
+  <nav aria-label="Principal"><ul><li><a href="../index.html#projetos">Projetos</a></li><li><a href="../index.html#servicos">Serviços</a></li><li><a href="../briefing/index.html" aria-current="page">Briefing</a></li></ul></nav>
+</header>
+<main id="conteudo" tabindex="-1">
+
+<section class="brief" aria-labelledby="brief-t">
+  <header class="brief-cab">
+    <p class="k">Briefing demonstrativo</p>
+    <h1 id="brief-t">Organize o pedido<br>antes da conversa.</h1>
+    <p class="brief-aviso" role="note"><strong>Demonstração sem envio.</strong> Use dados de exemplo. Nada do que você marcar sai desta página nem chega a um escritório. No fim, você pode copiar o resumo.</p>
+  </header>
+  <noscript><p class="brief-aviso">Este simulador precisa de JavaScript. O restante do site funciona sem ele.</p></noscript>
+  <form class="brief-form" data-briefing novalidate>
+    <div class="pref" data-pref hidden>
+      <p class="pref-t"><strong>Do 3D do Apartamento Brisa</strong> · referência visual, não especificação</p>
+      <div class="pref-campos">
+        <label>Parede do fundo <select data-pref-acab><option value="cal">Cal clara</option><option value="argila">Argila</option><option value="ripado">Ripado de freijó</option></select></label>
+        <label>Luz <select data-pref-luz><option value="dia">Dia</option><option value="tarde">Fim de tarde</option></select></label>
+      </div>
+      <p class="pref-acoes"><a href="../index.html#experimente">Voltar ao 3D</a><button type="button" class="link-btn" data-pref-limpar>Limpar preferências</button></p>
+    </div>
+    <ol class="passos" aria-label="Etapas"><li data-passo-ind="1" aria-current="step">Ambiente</li><li data-passo-ind="2">Serviço</li><li data-passo-ind="3">Resumo</li></ol>
+
+    <fieldset class="passo" data-passo="1">
+      <legend class="passo-t">1 de 3 · Que ambiente e onde?</legend>
+      <div class="grupo" role="radiogroup" aria-labelledby="amb-l" data-obrig="ambiente">
+        <p id="amb-l" class="grupo-t">Tipo de ambiente</p>
+        <div class="opcs"><label class="opc"><input type="radio" name="ambiente" value="Sala de estar e jantar"><span>Sala de estar e jantar</span></label><label class="opc"><input type="radio" name="ambiente" value="Sala de convivência"><span>Sala de convivência</span></label><label class="opc"><input type="radio" name="ambiente" value="Quarto"><span>Quarto</span></label><label class="opc"><input type="radio" name="ambiente" value="Home office"><span>Home office</span></label><label class="opc"><input type="radio" name="ambiente" value="Cozinha integrada"><span>Cozinha integrada</span></label></div>
+        <p class="erro" id="erro-ambiente" hidden>Escolha um tipo de ambiente.</p>
+      </div>
+      <div class="grupo">
+        <label class="grupo-t" for="cidade">Cidade (exemplo)</label>
+        <select id="cidade" name="cidade" aria-describedby="erro-cidade" data-obrig-sel>
+          <option value="">Escolha uma opção</option><option>Salvador</option><option>Lauro de Freitas</option><option>Outra cidade</option>
+        </select>
+        <p class="erro" id="erro-cidade" hidden>Escolha uma cidade.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="2" hidden>
+      <legend class="passo-t">2 de 3 · O que você procura?</legend>
+      <div class="grupo" role="radiogroup" aria-labelledby="serv-l" data-obrig="servico">
+        <p id="serv-l" class="grupo-t">Serviço de interesse</p>
+        <div class="opcs"><label class="opc"><input type="radio" name="servico" value="Projeto de interiores"><span>Projeto de interiores</span></label><label class="opc"><input type="radio" name="servico" value="Consultoria de ambiente"><span>Consultoria de ambiente</span></label><label class="opc"><input type="radio" name="servico" value="Planejamento de reforma"><span>Planejamento de reforma</span></label><label class="opc"><input type="radio" name="servico" value="Ainda não sei"><span>Ainda não sei</span></label></div>
+        <p class="erro" id="erro-servico" hidden>Escolha um serviço ou "Ainda não sei".</p>
+      </div>
+      <div class="grupo" role="radiogroup" aria-labelledby="obj-l" data-obrig="objetivo">
+        <p id="obj-l" class="grupo-t">Objetivo principal</p>
+        <div class="opcs"><label class="opc"><input type="radio" name="objetivo" value="Circular melhor"><span>Circular melhor</span></label><label class="opc"><input type="radio" name="objetivo" value="Ter mais lugar para guardar"><span>Ter mais lugar para guardar</span></label><label class="opc"><input type="radio" name="objetivo" value="Melhorar a iluminação"><span>Melhorar a iluminação</span></label><label class="opc"><input type="radio" name="objetivo" value="Usar o ambiente para mais de uma coisa"><span>Usar o ambiente para mais de uma coisa</span></label><label class="opc"><input type="radio" name="objetivo" value="Renovar materiais e cores"><span>Renovar materiais e cores</span></label></div>
+        <p class="erro" id="erro-objetivo" hidden>Escolha um objetivo.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="3" hidden>
+      <legend class="passo-t">3 de 3 · Seu resumo</legend>
+      <p class="grupo-t"><label for="resumo">Resumo editável</label></p>
+      <p class="ajuda" id="resumo-ajuda">Ajuste o texto como quiser. Evite colocar dados pessoais: esta versão é só uma demonstração.</p>
+      <textarea id="resumo" name="resumo" rows="9" aria-describedby="resumo-ajuda"></textarea>
+      <p class="brief-acoes"><button type="button" class="btn" data-copiar>Copiar resumo</button><span class="copiado" data-copiado role="status" aria-live="polite"></span></p>
+      <p class="brief-aviso">Este resumo não foi enviado. Numa versão real, ele seguiria para o canal do escritório (WhatsApp, e-mail ou CRM) depois de configurado.</p>
+    </fieldset>
+
+    <div class="brief-nav">
+      <button type="button" class="btn btn-2" data-voltar hidden>Voltar</button>
+      <button type="button" class="btn" data-avancar>Continuar<svg class="seta" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h17M12 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button type="button" class="btn btn-2" data-recomecar hidden>Recomeçar</button>
+    </div>
+  </form>
+</section>
+</main>
+<footer class="rodape">
+  <div class="rodape-marca">
+    <p class="logo"><span class="logo-marca" aria-hidden="true"></span>Vão Studio<span class="logo-sub">Interiores</span></p>
+    <p>Marca, escritório, projetos e situações fictícios, criados como estudo de portfólio. Visualizações geradas com IA e modelo 3D autoral, conceituais; não representam obras executadas nem orientação técnica.</p>
+    <ul class="rodape-links"><li><a href="../index.html">Início</a></li><li><a href="../index.html#projetos">Projetos</a></li><li><a href="../briefing/index.html">Simular um briefing</a></li><li><a href="../comunicacao/index.html">Peças e motion</a></li></ul>
+  </div>
+  <div class="rodape-passos">
+    <p class="rodape-k">Separado do estudo</p>
+    <p class="rodape-chamada">Quer um site como este para o seu escritório? <a href="https://wa.me/5571983086896?text=Ol%C3%A1%2C%20Marcelo!%20Vi%20o%20estudo%20V%C3%A3o%20Studio%20no%20portf%C3%B3lio%20da%20Passos%20Lab%20e%20tenho%20interesse%20em%20um%20site%20para%20o%20meu%20escrit%C3%B3rio." rel="noopener" target="_blank">Conheça a Passos Lab<svg class="seta" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h17M12 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+    <p class="rodape-mini">Pedidos de site e conteúdo, pelo WhatsApp ou em <a href="mailto:contato@passoslab.com.br?subject=Interesse%20em%20site%20para%20escrit%C3%B3rio%20(estudo%20V%C3%A3o%20Studio)">contato@passoslab.com.br</a>. A Passos Lab não presta serviços de arquitetura ou interiores.</p>
+  </div>
+</footer>
+</body>
+</html>

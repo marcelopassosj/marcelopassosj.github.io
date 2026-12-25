@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poente · um apartamento por andar (estudo)</title>
+<style>
+@font-face{font-family:Titulo;src:url(fontes/eb-Regular.ttf)}
+@font-face{font-family:Fig;src:url(fontes/jost-Regular.ttf);font-weight:400}
+@font-face{font-family:Fig;src:url(fontes/jost-Bold.ttf);font-weight:700}
+:root{--noite:#121a22;--cal:#f1e9dd;--cobre:#d99a6c;--ease-out:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--noite)}
+/* céu do entardecer: azul, violeta, brasa e noite ao longo da página, com clarões laterais e grão */
+body{color:var(--cal);font:400 18px/1.55 Fig,sans-serif;background:
+  radial-gradient(90% 900px at 100% 46%,#d99a6c3d,#d99a6c00 70%),
+  radial-gradient(80% 900px at 0% 63%,#7d6aa84a,#7d6aa800 70%),
+  radial-gradient(90% 800px at 90% 80%,#c9704f42,#c9704f00 70%),
+  radial-gradient(120% 620px at 50% 100%,#e0915c59,#e0915c00 70%),
+  linear-gradient(#121a22 0 14%,#1a2a3b 34%,#2a2a45 52%,#3a2b3c 68%,#2c2029 84%,#121a22)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E")}
+h1,h2,.serif{font-family:Titulo,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+.faixa{max-width:1160px;margin:auto;padding-left:24px;padding-right:24px}
+button,a.botao,input{font:inherit}
+.botao{display:inline-block;border:1px solid var(--cal);background:var(--cal);color:var(--noite);padding:13px 24px;border-radius:2px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms ease}
+.botao.fino{background:transparent;color:var(--cal)}
+.botao:active{transform:scale(.97)}
+.botao:disabled{opacity:.4;cursor:not-allowed}
+@media(hover:hover) and (pointer:fine){.botao:not(:disabled):hover{opacity:.86}}
+:focus-visible{outline:2px solid var(--cobre);outline-offset:3px}
+/* abertura */
+.capa{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.capa picture,.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121a22cc,#121a2200 62%),linear-gradient(#121a2299,#121a2200 25%,#121a2200 78%,#121a22)}
+.capa .texto{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding-top:28px;padding-bottom:56px}
+.marca{font-family:Titulo,serif;font-size:32px}
+h1{font-size:clamp(46px,6.6vw,96px);max-width:8.5em;text-wrap:balance}
+.capa p{max-width:26em;margin:20px 0 28px}
+@media(max-width:760px){
+  .capa{height:auto;min-height:0}
+  .capa picture{position:relative;display:block;height:64svh}
+  .capa img{object-position:50% 16%}
+  .capa::after{bottom:auto;height:64svh;background:linear-gradient(#121a2299,#121a2200 22%,#121a2200 72%,#121a22)}
+  .capa .texto{position:static;display:block;padding-top:6px;padding-bottom:40px}
+  .marca{position:absolute;z-index:2;top:22px;left:24px}
+  h1{font-size:40px}
+  .capa p{margin:12px 0 20px}
+}
+.dica-toque{display:none}
+/* subida */
+.vista{position:relative;margin:0;height:70vh;overflow:hidden}
+.vista img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.vista img,.janela img{object-position:14% 50%}}
+.vista figcaption{position:absolute;left:0;right:0;bottom:0;padding:80px 24px 32px;background:linear-gradient(#121a2200,#121a22d9)}
+.vista b{display:block;font:400 clamp(40px,6vw,80px)/1 Titulo,serif}
+.anima .subida{height:100vh;height:100svh;overflow:hidden;position:relative}
+.anima .vista{position:absolute;inset:0;height:100%}
+.andar-vivo{display:none}
+.anima .andar-vivo{display:block;position:absolute;z-index:2;right:max(24px,calc(50vw - 556px));top:28px;text-align:right;text-shadow:0 1px 12px #121a22}
+.andar-vivo span{font:400 clamp(72px,11vw,150px)/.9 Titulo,serif;font-variant-numeric:tabular-nums;display:block}
+.titulo-subida{padding-top:110px;padding-bottom:56px}
+h2{font-size:clamp(36px,5vw,68px);max-width:11em;text-wrap:balance}
+.titulo-subida p{margin-top:16px;max-width:30em;opacity:.85}
+.planta{padding-top:96px}
+.planta h2+p{margin-top:16px;max-width:30em;opacity:.85}
+.humanizada{position:relative;max-width:1000px;margin:40px auto 0}
+.humanizada img{display:block;width:100%;height:auto}
+.nomes span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#121a22d9;color:var(--cal);font-size:14px;line-height:1;padding:7px 10px;border-radius:99px}
+@media(max-width:760px){.humanizada{margin:28px -16px 0}.nomes span{font-size:9.5px;padding:4px 6px}}
+.legenda{font-size:14px;opacity:.65;margin-top:12px;text-align:center}
+.horas{padding-top:96px}
+.horas h2+p{margin-top:16px;opacity:.85}
+.quadro{position:relative;aspect-ratio:16/9;margin-top:32px;overflow:hidden}
+.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quadro output{position:absolute;right:20px;top:14px;font:400 clamp(32px,5vw,64px)/1 Titulo,serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 12px #121a22}
+#hora{appearance:none;-webkit-appearance:none;display:block;width:100%;height:60px;margin-top:14px;background:transparent;touch-action:pan-y}
+#hora::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#8fb6d9,#e8b56b 60%,#c05a4a 85%,#6d4f86)}
+#hora::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#8fb6d9,#e8b56b 60%,#c05a4a 85%,#6d4f86)}
+#hora::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-23px;width:52px;height:52px;border-radius:50%;border:3px solid #f1e9dd;box-shadow:0 4px 14px #0007;cursor:grab;background:#d99a6c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121a22' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat}
+#hora::-moz-range-thumb{box-sizing:border-box;width:52px;height:52px;border-radius:50%;border:3px solid #f1e9dd;box-shadow:0 4px 14px #0007;cursor:grab;background:#d99a6c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121a22' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat}
+#hora:active::-webkit-slider-thumb{cursor:grabbing}
+.marcas{display:flex;justify-content:space-between;font-size:14px;opacity:.65;margin:0}
+@media(max-width:760px){.quadro{aspect-ratio:4/5;margin-left:-16px;margin-right:-16px}.quadro img{object-position:14% 50%}}
+.dentro{background:var(--cal);color:var(--noite);margin-top:96px;padding:96px 0 72px}
+.dentro .intro{margin-top:16px}
+.dentro figure{margin-top:40px}
+.dentro img{width:100%;height:auto;object-fit:cover}
+.dentro .larga img{aspect-ratio:16/9}
+.dentro figcaption{padding-top:14px;max-width:26em}
+.dentro figcaption b{display:block;font:400 30px/1.2 Titulo,serif}
+.dentro .par{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.dentro .par img{aspect-ratio:4/5}
+.dentro .par figure+figure{margin-top:104px}
+.dentro .legenda{margin-top:32px}
+@media(max-width:760px){.dentro{margin-top:72px;padding:64px 0 48px}.dentro .larga img{aspect-ratio:4/3}.dentro .par{grid-template-columns:1fr;gap:0}.dentro .par figure+figure{margin-top:40px}}
+.titulo-subida{padding:40px 0 28px}
+.titulo-subida h2{font-size:clamp(38px,5.4vw,76px)}
+.titulo-subida p{margin-top:12px}
+.anima .titulo-subida{position:absolute;z-index:3;left:0;right:0;top:0;padding:36px 0 120px;background:linear-gradient(#121a22,#121a22d9 40%,#121a2200);text-shadow:0 1px 14px #121a22;pointer-events:none}
+
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;padding-top:96px;padding-bottom:96px}
+.ficha div{border-top:1px solid #f1e9dd44;padding-top:14px}
+.ficha b{display:block;font:400 52px/1.1 Titulo,serif}
+/* escolha */
+.escolha{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:56px;align-items:start;padding-top:24px;padding-bottom:110px}
+.torre{position:relative;width:100%}.torre img{width:100%;height:auto}
+.torre svg{position:absolute;inset:0;width:100%;height:100%}
+.torre polygon{fill:transparent;cursor:pointer;stroke:transparent;stroke-width:4;transition:fill 150ms ease,stroke 150ms ease}
+.torre polygon.reservado{fill:#121a2299;cursor:default}
+.torre polygon.sel{fill:#d99a6c80;stroke:#fff}
+@media(hover:hover) and (pointer:fine){.torre polygon:not(.reservado):not(.sel):hover{fill:#f1e9dd40}}
+.painel{position:sticky;top:24px}
+.passo-andar{display:flex;align-items:center;gap:18px;margin:20px 0}
+.passo-andar button{width:48px;height:48px;padding:0;font-size:22px}
+.passo-andar output{font:400 64px/1 Titulo,serif;min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.janela{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b1117}
+.janela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 220ms ease,filter 220ms ease;filter:blur(3px)}
+.janela img.on{opacity:1;filter:none}
+.desc{margin:16px 0 4px}
+.estado{color:var(--cobre);font-weight:700;margin-bottom:22px}
+.torre svg{touch-action:none}
+@media(max-width:760px){
+  .escolha{grid-template-columns:150px 1fr;grid-template-areas:"titulo titulo" "janela janela" "torre andar" "torre desc" "torre estado" "torre botao" "torre dica";grid-template-rows:repeat(6,auto) 1fr;gap:0 20px;padding-bottom:72px}
+  .painel{display:contents}
+  .painel h2{grid-area:titulo;font-size:34px;margin-bottom:14px}
+  .janela{grid-area:janela;margin-bottom:16px}
+  .torre{grid-area:torre;width:150px}
+  .passo-andar{grid-area:andar;margin:0 0 10px;gap:8px;justify-content:space-between}
+  .passo-andar output{font-size:40px;min-width:0}
+  .passo-andar button{width:44px;height:44px}
+  .desc{grid-area:desc;margin:0 0 6px;font-size:15px}
+  .estado{grid-area:estado;margin-bottom:14px;font-size:15px}
+  .acoes{grid-area:botao;flex-direction:column}
+  .acoes .botao{padding:13px 10px;font-size:15px}
+  .dica-toque{display:block;grid-area:dica;margin-top:14px;font-size:14px;opacity:.7}
+}
+.cartao{position:absolute;left:62%;transform:translateY(-50%);pointer-events:none;white-space:nowrap;background:var(--cal);color:var(--noite);padding:8px 12px;font-size:14px;line-height:1.3;border-radius:2px;box-shadow:0 8px 24px #0008;opacity:0;transition:opacity 120ms ease,top 160ms var(--ease-out)}
+.cartao.on{opacity:1}
+.cartao b{display:block;font:400 26px/1 Titulo,serif}
+@media(max-width:760px){.cartao{display:none}}
+#ver{margin-right:10px}
+#apto{margin:auto;width:min(960px,calc(100% - 24px));height:auto;max-height:92svh;background:var(--noite);color:var(--cal);border:1px solid #f1e9dd33;padding:24px;transform:translateY(16px) scale(.98);opacity:0;transition:transform 260ms var(--ease-out),opacity 200ms ease,overlay 260ms allow-discrete,display 260ms allow-discrete}
+#apto[open]{transform:none;opacity:1}
+@starting-style{#apto[open]{transform:translateY(16px) scale(.98);opacity:0}}
+#apto h3{margin:0 0 4px}
+#apto .maquete{width:100%;max-height:60svh;object-fit:contain;margin:12px 0}
+#apto .botao{border-color:var(--cal);background:var(--cal);color:var(--noite)}
+#apto .fechar{color:var(--cal)}
+@media(max-width:600px){#apto{margin:auto 0 0;width:100%;max-width:100%;padding:18px}}
+/* visita */
+dialog{margin:auto 0 auto auto;width:min(440px,100%);height:100%;max-height:100%;border:0;background:var(--cal);color:var(--noite);padding:32px;overflow:auto;
+  transform:translateX(100%);transition:transform 260ms var(--drawer),overlay 260ms allow-discrete,display 260ms allow-discrete}
+dialog[open]{transform:translateX(0);transition-duration:340ms}
+@starting-style{dialog[open]{transform:translateX(100%)}}
+dialog::backdrop{background:#121a22b3;opacity:0;transition:opacity 260ms ease,overlay 260ms allow-discrete,display 260ms allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+@media(max-width:600px){dialog{margin:auto 0 0 0;width:100%;max-width:100%;height:auto;max-height:92svh;transform:translateY(100%)}dialog[open]{transform:translateY(0)}@starting-style{dialog[open]{transform:translateY(100%)}}}
+dialog h3{font:400 38px/1.05 Titulo,serif;margin:18px 0 6px}
+dialog .botao{border-color:var(--noite);background:var(--noite);color:var(--cal)}
+.fechar{background:none;border:0;cursor:pointer;float:right;padding:8px;text-decoration:underline}
+.opcoes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0;border:0}
+.opcoes input{position:absolute;opacity:0}
+.opcoes span{display:block;text-align:center;padding:14px;border:1px solid #121a2255;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease}
+.opcoes label:active span{transform:scale(.97)}
+.opcoes input:checked+span{background:var(--noite);color:var(--cal)}
+.opcoes input:focus-visible+span{outline:2px solid var(--cobre);outline-offset:2px}
+.campo{display:block;margin:18px 0}
+.campo input{display:block;width:100%;padding:13px;border:1px solid #121a2255;background:#fff;color:var(--noite);margin-top:6px}
+.etapa{transition:opacity 180ms ease,transform 180ms var(--ease-out)}
+@starting-style{.etapa{opacity:0;transform:translateX(12px)}}
+.voltar{background:none;border:0;margin-left:14px;cursor:pointer;text-decoration:underline}
+footer{padding-top:28px;padding-bottom:40px;font-size:14px;opacity:.75;border-top:1px solid #f1e9dd33}
+@media(prefers-reduced-motion:reduce){
+  #apto,#apto[open]{transform:none;transition:none}.cartao{transition:none}
+  .botao,.opcoes span{transition:none}.janela img{filter:none}
+  dialog,dialog[open]{transform:none;transition:none}@starting-style{dialog[open]{transform:none}}
+  .etapa{transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header class="capa">
+  <picture><source media="(max-width:760px)" srcset="img/fachada.jpg"><img src="img/capa.jpg" alt="Torre Poente, de concreto claro e madeira, na encosta diante da Baía de Todos-os-Santos no fim de tarde"></picture>
+  <div class="texto faixa">
+    <span class="marca">Poente</span>
+    <div>
+      <h1>Escolha a altura do seu fim de tarde.</h1>
+      <p>Um apartamento por andar, de frente para a Baía de <span style="white-space:nowrap">Todos-os-Santos</span>.</p>
+      <a class="botao" href="#escolher">Escolher meu andar</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="subida" aria-label="Vistas por altura">
+  <div class="titulo-subida"><div class="faixa"><h2>A baía muda a cada andar.</h2><p>Suba e veja o que aparece na sua varanda em cada altura.</p></div></div>
+  <div class="andar-vivo" aria-hidden="true"><span id="vivo">5</span>andar</div>
+  <figure class="vista"><img src="img/vista-baixo.jpg" alt="Vista da varanda no 5º andar, com copas e telhados próximos"><figcaption><div class="faixa"><b>Entre as árvores</b>5º andar. Os telhados ficam perto e o mar aparece por cima deles.</div></figcaption></figure>
+  <figure class="vista"><img src="img/vista-9.jpg" alt="Vista da varanda no 9º andar, com a baía acima dos telhados"><figcaption><div class="faixa"><b>Acima dos telhados</b>9º andar. A baía já aparece inteira por cima das casas.</div></figcaption></figure>
+  <figure class="vista"><img src="img/vista-meio.jpg" alt="Vista da varanda no 14º andar, com a baía ocupando mais da metade"><figcaption><div class="faixa"><b>A baía abre</b>14º andar. O casario fica lá embaixo e a água toma o quadro.</div></figcaption></figure>
+  <figure class="vista"><img src="img/vista-19.jpg" alt="Vista da varanda no 19º andar, quase só mar e céu"><figcaption><div class="faixa"><b>Quase só água</b>19º andar. Sobra uma faixa de copas rente à varanda.</div></figcaption></figure>
+  <figure class="vista"><img src="img/vista-alto.jpg" alt="Vista da varanda no 24º andar, com mar, céu e sol no horizonte"><figcaption><div class="faixa"><b>Só horizonte</b>24º andar. O sol encosta na linha do mar.</div></figcaption></figure>
+</section>
+<section class="faixa horas">
+  <h2>Fique até o sol se pôr.</h2>
+  <p>Arraste e veja a varanda do 14º andar do meio da tarde ao pôr do sol.</p>
+  <div class="quadro">
+    <img src="img/hora-16.jpg" alt="Varanda do 14º andar às 16h, com céu azul" loading="lazy">
+    <img src="img/vista-meio.jpg" alt="Varanda do 14º andar às 17h, com luz dourada" loading="lazy">
+    <img src="img/hora-1740.jpg" alt="Varanda do 14º andar às 17h40, com o sol no mar" loading="lazy">
+    <output id="relogio" for="hora">17h00</output>
+  </div>
+  <input type="range" id="hora" min="960" max="1060" step="1" value="1020" aria-label="Horário">
+  <p class="marcas" aria-hidden="true"><span>16h</span><span>arraste</span><span>17h40</span></p>
+</section>
+<section class="dentro">
+  <div class="faixa">
+  <h2>Por dentro, a mesma luz.</h2>
+  <p class="intro">Sala, cozinha e suíte no 14º andar, no fim da tarde.</p>
+  <figure class="larga"><img src="img/sala.jpg" alt="Sala de estar e jantar com portas abertas para a varanda" loading="lazy"><figcaption><b>Sala e jantar</b>Mesa para oito, com a varanda aberta ao lado.</figcaption></figure>
+  <div class="par">
+    <figure class=""><img src="img/cozinha.jpg" alt="Cozinha com ilha de pedra e três banquetas" loading="lazy"><figcaption><b>Cozinha</b>Ilha de pedra com três lugares para o café.</figcaption></figure>
+    <figure class=""><img src="img/suite.jpg" alt="Suíte principal com porta de correr para a varanda" loading="lazy"><figcaption><b>Suíte principal</b>Porta de correr direto para a varanda.</figcaption></figure>
+  </div>
+  <p class="legenda">Imagens ilustrativas, geradas por IA.</p>
+  </div>
+</section>
+<section class="faixa planta">
+  <h2>Um andar inteiro é seu.</h2>
+  <p>O elevador abre dentro de casa. Sala, varanda e suíte principal olham para a baía.</p>
+  <figure class="humanizada">
+    <img src="img/planta.jpg" width="1600" height="1208" loading="lazy" alt="Planta humanizada do andar: varanda voltada para a baía, estar e jantar, suíte principal com closet e banho, mais três suítes, cozinha, serviço e hall do elevador">
+    <div class="nomes" aria-hidden="true"><span style="left:34.0%;top:7.9%">Varanda</span><span style="left:18.4%;top:44.0%">Estar e jantar</span><span style="left:68.8%;top:50.1%">Suíte principal</span><span style="left:90.7%;top:26.5%">Closet</span><span style="left:87.5%;top:53.3%">Banho</span><span style="left:12.4%;top:79.8%">Cozinha</span><span style="left:30.0%;top:75.8%">Hall</span><span style="left:46.4%;top:76.9%">Suíte 2</span><span style="left:67.2%;top:76.9%">Suíte 3</span><span style="left:88.0%;top:76.9%">Suíte 4</span></div>
+  </figure>
+  <p class="legenda">Planta ilustrativa do andar tipo. Projeto fictício.</p>
+</section>
+<section class="faixa ficha">
+  <div><b>268 m²</b>área privativa</div>
+  <div><b>4</b>suítes</div>
+  <div><b>3</b>vagas</div>
+  <div><b>25</b>apartamentos no total</div>
+</section>
+<section class="faixa escolha" id="escolher">
+  <div class="torre">
+    <img src="img/torre.jpg" width="850" height="2150" alt="Fachada da torre; toque em um andar para escolher">
+    <svg viewBox="300 300 850 2150" id="andares" aria-hidden="true"></svg>
+    <p class="cartao" id="cartao" aria-hidden="true"></p>
+  </div>
+  <div class="painel">
+    <h2>Qual é o seu andar?</h2>
+    <div class="passo-andar">
+      <button class="botao fino" id="menos" aria-label="Um andar abaixo">−</button>
+      <output id="num" aria-live="polite">14º</output>
+      <button class="botao fino" id="mais" aria-label="Um andar acima">+</button>
+    </div>
+    <div class="janela"><img data-v="baixo" src="img/vista-baixo.jpg" alt="Vista dos andares baixos"><img data-v="9" src="img/vista-9.jpg" alt="Vista do 9º andar"><img data-v="meio" class="on" src="img/vista-meio.jpg" alt="Vista dos andares médios"><img data-v="19" src="img/vista-19.jpg" alt="Vista do 19º andar"><img data-v="alto" src="img/vista-alto.jpg" alt="Vista dos andares altos"></div>
+    <p class="desc" id="desc"></p>
+    <p class="estado" id="estado"></p>
+    <div class="acoes"><button class="botao" id="ver">Ver o apartamento</button><button class="botao fino" id="visitar">Visitar este andar</button></div>
+    <p class="dica-toque">Toque num andar para abrir. Deslize para subir e descer.</p>
+  </div>
+</section>
+</main>
+<footer class="faixa">Estudo de design. Empreendimento, áreas, andares disponíveis e nomes são fictícios; nada está à venda. Imagens geradas por IA.</footer>
+
+<dialog id="apto" aria-labelledby="t-apto">
+  <button class="fechar" id="fechar-apto">Fechar</button>
+  <h3 id="t-apto"></h3>
+  <p id="apto-vista"></p>
+  <img class="maquete" src="img/maquete.jpg" alt="Maquete do andar mobiliado, com a varanda voltada para a baía" loading="lazy">
+  <p class="legenda">268 m², 4 suítes. Todos os andares têm a mesma planta. Imagem ilustrativa gerada por IA.</p>
+  <p style="margin-top:16px;text-align:center"><button class="botao" id="apto-visitar">Visitar este andar</button></p>
+</dialog>
+
+<dialog id="visita" aria-labelledby="t-visita">
+  <button class="fechar" id="fechar">Fechar</button>
+  <form id="form" novalidate></form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const reservados = [3, 11, 19, 22];
+let andar = 14;
+const NS = 'http://www.w3.org/2000/svg';
+// geometria medida nas lajes da fachada: 25 andares com perspectiva até o horizonte (y = 1705)
+const frente = y => 1705 + 1.131 * (y - 1705), quina = y => 1705 + .98 * (frente(y) - 1705);
+const faixas = Array.from({ length: 25 }, (_, i) => {
+  const n = i + 1, y = 2225 - i * 67.625, a = y - 41.6, b = y + 26, p = document.createElementNS(NS, 'polygon');
+  p.setAttribute('points', [[480, a], [882, frente(a)], [912, quina(a)], [912, quina(b)], [882, frente(b)], [480, b]].map(c => c.map(v => v.toFixed(1))).join(' '));
+  if (reservados.includes(n)) p.classList.add('reservado');
+  p.dataset.n = n;
+  $('andares').append(p); return p;
+});
+function escolher(n) {
+  andar = Math.min(25, Math.max(1, n));
+  const v = andar <= 6 ? 'baixo' : andar <= 11 ? '9' : andar <= 16 ? 'meio' : andar <= 21 ? '19' : 'alto', livre = !reservados.includes(andar);
+  faixas.forEach((f, i) => f.classList.toggle('sel', i + 1 === andar));
+  document.querySelectorAll('.janela img').forEach(i => i.classList.toggle('on', i.dataset.v === v));
+  $('num').textContent = andar + 'º';
+  $('desc').textContent = { baixo: 'Copas e telhados em primeiro plano, mar ao fundo.', 9: 'A baía aparece por cima dos telhados.', 19: 'Mar aberto, com as copas rente à varanda.', meio: 'A baía ocupa mais da metade da vista.', alto: 'Quase só mar e céu, com o sol no horizonte.' }[v];
+  $('estado').textContent = livre ? 'Disponível' : 'Reservado. Escolha outro andar.';
+  $('visitar').disabled = !livre; $('ver').disabled = !livre;
+  $('menos').disabled = andar === 1; $('mais').disabled = andar === 25;
+}
+// toque ou arraste na torre: o andar sob o dedo fica selecionado
+const sobre = e => { const n = +document.elementFromPoint(e.clientX, e.clientY)?.dataset?.n; if (n && n !== andar) escolher(n); };
+let inicio;
+$('andares').addEventListener('pointerdown', e => { inicio = [e.clientX, e.clientY]; $('andares').setPointerCapture(e.pointerId); sobre(e); });
+// clique ou toque parado abre o apartamento; arrastar só percorre os andares
+$('andares').addEventListener('pointerup', e => { if (inicio && Math.hypot(e.clientX - inicio[0], e.clientY - inicio[1]) < 8 && !reservados.includes(andar)) setTimeout(abrirApto, 60); inicio = null; });
+// cartão que acompanha o ponteiro sobre a torre
+const cartao = e => {
+  const n = +e.target.dataset?.n, c = $('cartao');
+  if (!n || e.pointerType === 'touch') return c.classList.remove('on');
+  const r = e.target.getBoundingClientRect(), base = $('andares').getBoundingClientRect();
+  c.style.top = r.top - base.top + r.height / 2 + 'px';
+  c.innerHTML = `<b>${n}º andar</b>${reservados.includes(n) ? 'Reservado' : 'Disponível · clique para abrir'}`;
+  c.classList.add('on');
+};
+$('andares').addEventListener('pointerover', cartao);
+$('andares').addEventListener('pointerleave', () => $('cartao').classList.remove('on'));
+function abrirApto() {
+  $('t-apto').textContent = andar + 'º andar';
+  $('apto-vista').textContent = $('desc').textContent;
+  $('cartao').classList.remove('on');
+  $('apto').showModal();
+}
+$('andares').addEventListener('pointermove', e => { if ($('andares').hasPointerCapture(e.pointerId)) sobre(e); });
+$('menos').onclick = () => escolher(andar - 1);
+$('mais').onclick = () => escolher(andar + 1);
+escolher(14);
+
+// horário: três fotos do 14º andar misturadas conforme o controle (16h · 17h · 17h40)
+const fotos = document.querySelectorAll('.quadro img');
+function relogio() {
+  const m = +$('hora').value;
+  fotos[1].style.opacity = Math.min(1, (m - 960) / 60);
+  fotos[2].style.opacity = Math.max(0, (m - 1020) / 40);
+  $('relogio').textContent = Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
+}
+$('hora').oninput = relogio; relogio();
+
+// visita em três passos (demonstração: nada é enviado)
+const dados = {};
+const opcoes = (nome, lista) => `<fieldset class="opcoes">${lista.map(o => `<label><input type="radio" name="${nome}" value="${o}" ${dados[nome] === o ? 'checked' : ''}><span>${o}</span></label>`).join('')}</fieldset>`;
+const passos = [
+  () => `<p>Passo 1 de 3</p><h3>Que dia você vem?</h3>${opcoes('dia', ['Sexta', 'Sábado', 'Domingo', 'Segunda'])}`,
+  () => `<p>Passo 2 de 3</p><h3>Em que horário?</h3><p>Às 17h dá para ver o pôr do sol no estande.</p>${opcoes('hora', ['10h', '14h', '16h', '17h'])}`,
+  () => `<p>Passo 3 de 3</p><h3>Como chamamos você?</h3><label class="campo">Nome<input name="nome" autocomplete="off" value="${(dados.nome || '').replace(/"/g, '&quot;')}"></label><p>Protótipo: o nome fica só nesta tela.</p>`
+];
+let passo = 0;
+function desenhar() {
+  const f = $('form');
+  if (passo === 3) {
+    f.innerHTML = `<div class="etapa"><h3 tabindex="-1">Visita ao ${andar}º andar</h3><p>${dados.dia}, às ${dados.hora}.</p><p style="margin-top:14px">Demonstração: nada foi agendado nem enviado.</p></div>`;
+    f.querySelector('h3').focus(); return;
+  }
+  f.innerHTML = `<div class="etapa">${passos[passo]()}<p style="margin-top:20px"><button class="botao" type="submit">${passo === 2 ? 'Confirmar' : 'Continuar'}</button>${passo ? '<button type="button" class="voltar">Voltar</button>' : ''}</p></div>`;
+  const campo = () => f.querySelector('input:checked, input[type=text], input:not([type])');
+  const botao = f.querySelector('[type=submit]');
+  const validar = () => botao.disabled = !(campo() && campo().value.trim());
+  f.oninput = e => { dados[e.target.name] = e.target.value; validar(); };
+  validar();
+  f.querySelector('.voltar')?.addEventListener('click', () => { passo--; desenhar(); });
+  f.querySelector('input').focus({ preventScroll: true });
+}
+$('form').addEventListener('submit', e => { e.preventDefault(); if (!e.target.querySelector('[type=submit]').disabled) { passo++; desenhar(); } });
+$('visitar').onclick = () => { passo = 0; $('visita').showModal(); desenhar(); };
+$('fechar').onclick = () => $('visita').close();
+$('ver').onclick = abrirApto;
+$('fechar-apto').onclick = () => $('apto').close();
+$('apto-visitar').onclick = () => { $('apto').close(); $('visitar').click(); };
+$('apto').addEventListener('click', e => { if (e.target === $('apto')) $('apto').close(); });
+$('visita').addEventListener('click', e => { if (e.target === $('visita') && e.offsetX < 0) $('visita').close(); });
+
+// subida (só com movimento permitido; sem isso as três vistas ficam empilhadas)
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-height: 520px)', () => {
+    const raiz = document.documentElement, v = gsap.utils.toArray('.vista'), n = { a: 5 };
+    const escrever = () => $('vivo').textContent = Math.round(n.a);
+    raiz.classList.add('anima');
+    gsap.set(v.slice(1), { autoAlpha: 0 });
+    gsap.set('.andar-vivo', { autoAlpha: 0 });
+    gsap.set(v.slice(1).map(x => x.querySelector('figcaption')), { y: 30 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.subida', start: 'top top', end: () => '+=' + innerHeight * 5, pin: true, scrub: .5, invalidateOnRefresh: true } });
+    tl.to('.titulo-subida', { autoAlpha: 0, y: -40, duration: .4 }, .25).to('.andar-vivo', { autoAlpha: 1, duration: .3 }, '>');
+    [9, 14, 19, 24].forEach((alvo, i) => {
+      tl.to({}, { duration: .35 })
+        .to(v[i].querySelector('img'), { yPercent: 6, scale: 1.12, duration: 1, ease: 'power1.in' }, '>')
+        .to(n, { a: alvo, duration: 1, ease: 'none', onUpdate: escrever }, '<')
+        .to(v[i].querySelector('figcaption'), { autoAlpha: 0, duration: .3 }, '<')
+        .fromTo(v[i + 1].querySelector('img'), { yPercent: -6, scale: 1.12 }, { yPercent: 0, scale: 1, duration: .8, ease: 'power1.out', immediateRender: false }, '<.35')
+        .to(v[i + 1], { autoAlpha: 1, duration: .6 }, '<')
+        .to(v[i + 1].querySelector('figcaption'), { y: 0, duration: .5, ease: 'power2.out' }, '<.2');
+    });
+    tl.to({}, { duration: .6 });
+    return () => raiz.classList.remove('anima');
+  });
+}
+</script>
+</body>
+</html>

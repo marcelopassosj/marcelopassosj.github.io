@@ -1,0 +1,138 @@
+/* Ponte Idiomas · estudo fictício · cores do kit de marca (07/11/2026) */
+:root{
+  --azul:#2F3BD9; --limao:#E4F25C; --papel:#F5F3EE; --tinta:#121212;
+  --azul-esc:#2330B8;
+  --f:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);font-weight:400;color:var(--tinta);background:var(--papel);line-height:1.5;font-size:17px}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0 0 .5em}
+p{margin:0 0 1em}
+a{color:inherit}
+mark{background:var(--limao);color:var(--tinta);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:0;background:var(--limao);padding:.6em 1em;z-index:9}
+.skip:focus{left:16px}
+:focus-visible{outline:3px solid var(--limao);outline-offset:3px}
+.chapeu{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:500;margin-bottom:.6em}
+
+.estudo{display:flex;flex-wrap:wrap;gap:.4em 1.2em;justify-content:space-between;align-items:center;
+  background:var(--tinta);color:var(--papel);font-size:.85rem;padding:.6em 16px}
+.estudo a{color:var(--limao)}
+
+.topo{display:flex;justify-content:space-between;align-items:center;padding:18px 16px;background:var(--azul);color:var(--papel)}
+.topo nav{display:flex;gap:1.2em;font-size:.95rem}
+.topo nav a{text-decoration:none}
+.topo nav a:hover{text-decoration:underline}
+.marca{text-decoration:none}
+.marca-balao{position:relative;display:inline-block;background:var(--papel);color:var(--azul);font-weight:700;
+  padding:.15em .6em;border-radius:14px;font-size:1.2rem}
+.marca-balao::after{content:"";position:absolute;left:14px;bottom:-7px;border:7px solid transparent;border-top-color:var(--papel);border-bottom:0}
+
+/* Abertura + conversa */
+.abertura,.conversa{background:var(--azul);color:var(--papel)}
+.abertura{padding:40px 16px 8px}
+.abertura h1{font-size:clamp(2.3rem,7vw,5rem);max-width:13ch}
+.abertura .lead{max-width:38ch;font-size:1.1rem;opacity:.92}
+.conversa{padding:16px 16px 64px}
+.chat,.respostas,.explica{max-width:640px}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:120px}
+.balao{max-width:85%;padding:.8em 1.05em;border-radius:20px;position:relative;font-size:1.05rem;animation:entra .35s ease-out both}
+.balao.prof{align-self:flex-start;background:var(--papel);color:var(--tinta);border-bottom-left-radius:6px}
+.balao.voce{align-self:flex-end;background:var(--limao);color:var(--tinta);border-bottom-right-radius:6px}
+.balao small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.65;margin-bottom:.2em}
+.digitando{align-self:flex-start;background:var(--papel);border-radius:20px;padding:.9em 1.1em;display:flex;gap:5px}
+.digitando i{width:7px;height:7px;border-radius:50%;background:var(--azul);animation:pula 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+.respostas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:flex-end;margin-left:auto}
+.conversa .respostas{margin-left:0}
+.respostas button,.cta,.explica button{font:inherit;font-weight:500;cursor:pointer;border-radius:999px;padding:.65em 1.15em;
+  border:2px solid var(--limao);background:transparent;color:var(--papel);min-height:44px}
+.respostas button:hover,.respostas button:focus-visible{background:var(--limao);color:var(--tinta)}
+.explica{margin-top:22px;background:var(--azul-esc);border-left:4px solid var(--limao);padding:1em 1.2em;border-radius:6px}
+.explica p{margin-bottom:.6em}
+.explica .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:.8em}
+
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pula{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+
+/* Turma */
+section{padding:72px 16px}
+.turma{display:grid;gap:40px;align-items:center;max-width:1100px;margin:0 auto}
+.turma h2,.rotina h2,.escola h2{font-size:clamp(1.9rem,5vw,3.2rem);max-width:16ch}
+.sala{background:var(--tinta);border-radius:18px;padding:14px;color:var(--papel)}
+.sala-barra{display:flex;align-items:center;gap:6px;font-size:.8rem;margin-bottom:12px}
+.sala-barra span{width:9px;height:9px;border-radius:50%;background:#555}
+.sala-barra em{font-style:normal;margin-left:auto;opacity:.75}
+.sala-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.janela{aspect-ratio:4/3;border-radius:10px;background:#262626;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;position:relative;transition:box-shadow .3s}
+.janela{overflow:hidden}
+.janela svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.janela b{position:relative;font-weight:500;font-size:.8rem;background:rgba(18,18,18,.82);color:var(--papel);
+  align-self:flex-start;padding:.15em .55em;border-radius:6px}
+.janela.prof{grid-column:1 / -1;aspect-ratio:16/7;background:var(--azul)}
+.janela .onda{z-index:1}
+.janela .onda{position:absolute;top:10px;right:10px;width:22px;height:12px;opacity:0;
+  background:linear-gradient(90deg,var(--limao) 0 3px,transparent 3px 6px,var(--limao) 6px 9px,transparent 9px 12px,var(--limao) 12px 15px,transparent 15px);}
+.janela.falando{box-shadow:0 0 0 3px var(--limao)}
+.janela.falando .onda{opacity:1}
+.sala-legenda{font-size:.8rem;opacity:.7;margin:10px 0 0}
+
+/* Rotina */
+.rotina{background:var(--limao)}
+.rotina > *{max-width:1100px;margin-left:auto;margin-right:auto}
+.rotina mark{background:var(--papel)}
+.dia{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--tinta);margin:32px auto 48px}
+.dia li{padding:14px 8px 0 0;font-size:.9rem}
+.dia span{display:block;font-size:1.8rem;font-weight:700}
+.situacoes{display:grid;gap:16px}
+.situacao{background:var(--papel);border-radius:22px;padding:24px;position:relative}
+.situacao h3{font-size:1.5rem}
+.situacao.erro{background:var(--tinta);color:var(--papel)}
+.situacao.erro s{opacity:.6}
+.situacao.erro strong{background:var(--limao);color:var(--tinta);padding:0 .2em}
+
+/* Escola */
+.escola{background:var(--azul);color:var(--papel)}
+.escola > *{max-width:1100px;margin-left:auto;margin-right:auto}
+.cidades{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin:24px auto 48px}
+.cidades li{background:var(--papel);color:var(--azul);font-weight:700;padding:.4em .9em;border-radius:16px 16px 16px 4px}
+.convite{border-top:2px solid var(--limao);padding-top:28px;display:grid;gap:16px;align-items:center}
+.convite h3{font-size:1.6rem}
+.cta{background:var(--limao);color:var(--tinta);justify-self:start;font-size:1.05rem}
+.cta:hover{background:var(--papel);border-color:var(--papel)}
+.cta-aviso{font-size:.9rem;margin:0}
+
+.rodape{padding:28px 16px;font-size:.85rem;background:var(--tinta);color:var(--papel)}
+.rodape p{max-width:1100px;margin:0 auto}
+
+@media (min-width:760px){
+  .topo,.estudo{padding-left:40px;padding-right:40px}
+  .abertura{padding:72px 40px 16px}
+  .conversa{padding:16px 40px 96px}
+  section{padding:96px 40px}
+  .turma{grid-template-columns:1fr 1.1fr}
+  .dia{grid-template-columns:repeat(4,1fr)}
+  .situacoes{grid-template-columns:1.3fr 1fr}
+  .convite{grid-template-columns:1fr auto}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* v03: fotos */
+.janela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.janela.prof img{object-position:50% 25%}
+
+/* v03: em telas largas, título à esquerda e conversa à direita, centralizados */
+.palco{background:var(--azul)}
+@media(min-width:960px){
+  .palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px max(40px,calc((100% - 1100px)/2)) 88px}
+  .palco .abertura,.palco .conversa{padding:0}
+  .palco .abertura h1{font-size:clamp(3rem,5.4vw,4.6rem)}
+  .palco .conversa{min-height:420px;display:flex;flex-direction:column;justify-content:center}
+  .palco .chat,.palco .respostas,.palco .explica{width:100%}
+}

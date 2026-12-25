@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.tema==="light"?"light":"dark"}catch(e){}</script>
+<title>Firmo · estudo de caso · Passos Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Instrument Sans',Arial,sans-serif;background:#25272D;color:#F1EFE9;line-height:1.55}
+:root[data-theme=light] body{background:#F6F5F1;color:#17191C}
+a{color:inherit}a:focus-visible,img:focus-visible,.tira:focus-visible{outline:3px solid #6C86FF;outline-offset:2px}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#F3F1EA;color:#17191C;border-bottom:4px solid #D6F25C}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;font-weight:600}header a{text-decoration:none}header img{height:22px;display:block}
+.topo{padding-block:56px 32px}small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8EA0FF}:root[data-theme=light] small{color:#2442D6}
+h1,h2{font-family:'Archivo',Arial,sans-serif;letter-spacing:-.03em;line-height:1.05}h1{font-size:clamp(2.8rem,9vw,6rem);margin:10px 0 18px}h2{font-size:1.8rem;margin:64px 0 18px}
+.lead{font-size:1.2rem;max-width:58ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}.duo h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;opacity:.65;margin-bottom:8px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.posts img,.tira img{border-radius:10px;cursor:zoom-in}.posts img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}figcaption{font-size:.88rem;opacity:.75;padding-top:8px}
+.tira{display:flex;overflow-x:auto;scrollbar-color:#2442D6 transparent}.tira img{height:440px;aspect-ratio:3/4;flex:none;border-radius:0}
+.lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}.lista li{border-top:3px solid #2442D6;padding-top:12px}
+.cores{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cores i{display:block;height:84px;border-radius:10px;border:1px solid #8886;margin-bottom:8px}.cores b,.cores span{display:block}.cores span{font:.85rem 'IBM Plex Mono',monospace;opacity:.7}
+.hip{margin-top:64px;padding:24px;border-radius:16px;background:#2442D6;color:#fff}
+.fim{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block:48px;font-weight:700}.nota{font-size:.85rem;opacity:.7;margin-top:18px}
+@media(max-width:700px){.duo,.lista{grid-template-columns:1fr}.posts,.cores{grid-template-columns:1fr 1fr}.tira img{height:auto;width:72vw}}
+.visor{margin:auto;border:0;padding:0;background:transparent;color:#fff;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;overflow:hidden}
+.visor::backdrop{background:#101115ee}
+.visor[open]{display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr) auto;gap:10px;padding:14px;align-items:center}
+.visor img{grid-area:2/2;max-width:100%;max-height:100%;margin:auto;border-radius:8px;min-height:0;height:100%;object-fit:contain}
+.visor button{font:600 1.4rem 'Instrument Sans',sans-serif;width:46px;height:46px;border-radius:50%;border:1px solid #fff8;background:#25272D;color:#fff;cursor:pointer}
+.visor button:focus-visible{outline:3px solid #D6F25C}
+.visor .x{grid-area:1/3}.visor .ant{grid-area:2/1}.visor .prox{grid-area:2/3}
+.visor p{grid-area:3/1/4/4;text-align:center;font-size:.9rem;margin:0}
+@media(max-width:600px){.visor[open]{gap:6px;padding:8px}.visor img{grid-area:2/1/3/4}.visor .ant{grid-area:3/1}.visor .prox{grid-area:3/3}.visor p{grid-area:3/2}}
+
+.posts img:focus-visible,.tira img:focus-visible{outline:3px solid #6C86FF;outline-offset:-3px}
+</style><meta name="description" content="Firmo: estudo de caso com marca fictícia, por Marcelo Passos, Passos Lab.">
+<link rel="canonical" href="https://passoslab.com.br/firmo">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Firmo · estudo de caso · Passos Lab"><meta property="og:description" content="Firmo: estudo de caso com marca fictícia, por Marcelo Passos, Passos Lab.">
+<meta property="og:url" content="https://passoslab.com.br/firmo"><meta property="og:image" content="https://passoslab.com.br/og-marcelo-passos.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<style>:root{--cc-fundo:#F3F1EA;--cc-tinta:#17191C;--cc-apoio:#4a4d55;--cc-acento:#D6F25C;--cc-acento-txt:#17191C;--cc-linha:#0002}</style>
+<script src="consentimento.js" defer></script>
+</head><body>
+<header><div class="w"><a href="index.html" aria-label="Passos Lab, início"><img src="assets/passos-lab-horizontal-clara.svg" alt="Passos Lab"></a><a href="index.html#trabalhos">← Trabalhos</a></div></header>
+<main class="w"><div class="topo"><small>Estudo de caso · marca fictícia · advocacia trabalhista</small><h1>Leia o que é seu.</h1><p class="lead">Um escritório fictício que atende só trabalhadores.</p><div class="duo"><div><h3>Desafio</h3><p>Lançar um escritório de advocacia que atende só trabalhadores e falar com quem ainda está na dúvida, num nicho de balança, martelo e &quot;URGENTE&quot;, sem captar cliente nem prometer resultado.</p></div><div><h3>Conceito</h3><p>&quot;Leia o que é seu.&quot; A prova do trabalhador já está no bolso: holerite, termo de rescisão, cartão de ponto. A marca entra com esse papel na mão e um marca-texto amarelo que destaca só a linha que importa. O amarelo é o único acento e aparece apenas sobre o que se lê.</p></div></div></div><h2>Posts</h2><div class="posts"><figure><img src="assets/firmo-post1.webp" alt="Leia o que é seu." loading="lazy"><figcaption>Leia o que é seu.</figcaption></figure><figure><img src="assets/firmo-post2.webp" alt="Hora extra tem linha própria." loading="lazy"><figcaption>Hora extra tem linha própria.</figcaption></figure><figure><img src="assets/firmo-post3.webp" alt="Capa do Reel: Trabalhou depois das 22h?" loading="lazy"><figcaption>Capa do Reel: Trabalhou depois das 22h?</figcaption></figure><figure><img src="assets/firmo-post4.webp" alt="Capa do carrossel: Antes de assinar, leia estas 5 linhas." loading="lazy"><figcaption>Capa do carrossel: Antes de assinar, leia estas 5 linhas.</figcaption></figure><figure><img src="assets/firmo-post5.webp" alt="A gente lê junto." loading="lazy"><figcaption>A gente lê junto.</figcaption></figure><figure><img src="assets/firmo-post6.webp" alt="Ação trabalhista não exige sair do emprego." loading="lazy"><figcaption>Ação trabalhista não exige sair do emprego.</figcaption></figure></div><h2>Carrossel infinito · 5 linhas do termo de rescisão</h2><p>Role para o lado.</p><br><div class="tira" tabindex="0" aria-label="Carrossel"><img src="assets/firmo-car1.webp" alt="Tela 1 do carrossel" loading="lazy"><img src="assets/firmo-car2.webp" alt="Tela 2 do carrossel" loading="lazy"><img src="assets/firmo-car3.webp" alt="Tela 3 do carrossel" loading="lazy"><img src="assets/firmo-car4.webp" alt="Tela 4 do carrossel" loading="lazy"><img src="assets/firmo-car5.webp" alt="Tela 5 do carrossel" loading="lazy"><img src="assets/firmo-car6.webp" alt="Tela 6 do carrossel" loading="lazy"><img src="assets/firmo-car7.webp" alt="Tela 7 do carrossel" loading="lazy"></div><h2>Decisões</h2><ul class="lista"><li>Provimento 205/2021 da OAB desde o briefing: informar e nunca convocar, sem preço, resultado ou convite ao processo.</li><li>A sobriedade obrigatória virou posicionamento: nada de balança, martelo ou dourado; monocromia e um único sinal gráfico, como nos escritórios mais curtidos do Behance.</li><li>Todo fato jurídico tem fonte (CLT e Constituição) e todo documento é marcado como modelo ilustrativo.</li><li>O advogado fictício foi gerado por IA com ficha de consistência, em preto e branco, com só o marca-texto em cor.</li><li>O editável foi feito no Adobe Express, a partir de um script que mede o render e reconstrói cada peça em camadas.</li></ul><h2>Cores e fontes</h2><ul class="cores"><li><i style="background:#1B1C1E"></i><b>Grafite</b><span>#1B1C1E</span></li><li><i style="background:#EEECE5"></i><b>Papel</b><span>#EEECE5</span></li><li><i style="background:#F8F7F3"></i><b>Folha</b><span>#F8F7F3</span></li><li><i style="background:#7A7C7F"></i><b>Carbono</b><span>#7A7C7F</span></li><li><i style="background:#F2DE3C"></i><b>Marca-texto</b><span>#F2DE3C</span></li></ul><p class="nota">Títulos: Neue Haas Unica; Documentos e rótulos: IBM Plex Mono.</p><section class="hip"><b>Hipótese a testar (não é resultado)</b><p>Mostrar a linha do documento (hora extra no holerite, aviso prévio na rescisão) faz o trabalhador reconhecer a própria dúvida e escrever sem ser convocado. Teste: contar as mensagens com dúvida sobre um documento, post a post, por 8 semanas, sempre dentro das regras da OAB.</p></section><p class="nota">Estudo autoral com marca fictícia e imagens geradas com IA. Não há cliente nem resultado real.</p>
+<div class="fim"><a href="index.html#trabalhos">← Voltar aos trabalhos</a><a href="index.html#contato">Quer conversar? →</a></div>
+</main>
+<dialog class="visor" aria-label="Peça ampliada"><button class="x" type="button" aria-label="Fechar">×</button><button class="ant" type="button" aria-label="Peça anterior">‹</button><img alt=""><button class="prox" type="button" aria-label="Próxima peça">›</button><p aria-live="polite"></p></dialog>
+<script>
+(()=>{const d=document.querySelector('.visor'),im=d.querySelector('img'),n=d.querySelector('p');let lista=[],i=0;
+const ver=k=>{i=(k+lista.length)%lista.length;im.src=lista[i].src;im.alt=lista[i].alt;n.textContent=(i+1)+' / '+lista.length};
+const abrir=el=>{lista=[...el.parentElement.querySelectorAll('img')];ver(lista.indexOf(el));d.showModal()};
+let x0=0,arrastou=false;
+document.querySelectorAll('.posts img,.tira img').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Ampliar: '+el.alt);
+el.addEventListener('pointerdown',e=>x0=e.clientX);
+el.addEventListener('click',e=>{if(Math.abs(e.clientX-x0)<8||!e.detail)abrir(el)});
+el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir(el)}})});
+d.querySelector('.x').onclick=()=>d.close();d.querySelector('.ant').onclick=()=>ver(i-1);d.querySelector('.prox').onclick=()=>ver(i+1);
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ver(i-1);if(e.key==='ArrowRight')ver(i+1)});
+let t=0;d.addEventListener('touchstart',e=>t=e.touches[0].clientX,{passive:true});
+d.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-t;if(Math.abs(dx)>50)ver(i+(dx<0?1:-1))});
+})();
+</script>
+<p style="text-align:center;padding:14px"><button type="button" data-cookies style="background:none;border:0;color:inherit;font:inherit;font-size:.85rem;text-decoration:underline;opacity:.7;cursor:pointer">Cookies</button></p></body></html>
